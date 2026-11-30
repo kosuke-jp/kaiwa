@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>まいあさの ルーティン（〜て、〜て／〜てから）</title>
+<meta name="description" content="아침 루틴을 움직이는 그림으로 말해 봐요. 「〜て、〜て、〜ます」「〜てから」 연습">
+<meta property="og:type" content="website">
+<meta property="og:title" content="まいあさの ルーティン（〜て、〜て／〜てから）">
+<meta property="og:description" content="아침 루틴을 움직이는 그림으로 말해 봐요. 「〜て、〜て、〜ます」「〜てから」 연습">
+<meta property="og:url" content="https://kosuke-jp.github.io/kaiwa/asa/">
+<meta property="og:image" content="https://kosuke-jp.github.io/kaiwa/asa/card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1b1f24;--sub:#5b6470;--red:#c8372d;--green:#2f8a4f;--sun:#f0a51e;--bg:#fbfaf7;--card:#fff;--line:#e4e1da}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Malgun Gothic",sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+header h1{font-size:24px;margin:0}
+header .ctl button{font:inherit;font-size:16px;padding:8px 14px;border:2px solid var(--ink);background:#fff;border-radius:10px;cursor:pointer}
+header .ctl button.on{background:var(--ink);color:#fff}
+.stage{max-width:1100px;margin:0 auto;padding:0 24px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 26px;display:none;min-height:540px}
+.card.show{display:block}
+.top{display:flex;justify-content:space-between;align-items:baseline}
+.num{font-size:15px;color:var(--sub)}
+.form{font-size:17px;font-weight:700;padding:4px 12px;border-radius:20px;background:#eef3fb;color:#2f5d8a}
+.form.kara{background:#e6f4ea;color:var(--green)}
+h2{font-size:30px;margin:4px 0 10px}
+.row{display:flex;align-items:center;justify-content:center;gap:6px}
+.pn{flex:1;max-width:300px;border:3px solid var(--line);border-radius:16px;padding:6px;position:relative;opacity:.35;filter:grayscale(1);transition:opacity .4s,filter .4s,border-color .4s}
+.pn.on{opacity:1;filter:none;border-color:var(--sun)}
+.pn.done{opacity:.85;filter:none}
+.pn .ok{position:absolute;right:8px;top:4px;font-size:15px;font-weight:700;color:var(--green);display:none}
+.pn.done .ok{display:block}
+.pn .cap{text-align:center;font-size:16px;color:var(--sub);margin-top:2px}
+.arrow{font-size:30px;color:var(--sub)}
+.arrow.kara{font-size:16px;font-weight:700;color:var(--green);text-align:center;line-height:1.2}
+.arrow.kara b{display:block;font-size:30px}
+.pn svg{display:block;width:100%;height:auto}
+.fig *{stroke:var(--ink);stroke-width:5;stroke-linecap:round;fill:none}
+.fig .head{fill:#fff}
+.lab{font-size:17px;fill:var(--sub);font-family:inherit}
+.txt{font-size:27px;line-height:2;margin-top:12px}
+.v{border-radius:8px;padding:2px 2px;transition:background .3s}
+.v.on{background:#fff1cc}
+.te{font-weight:700;color:var(--red);white-space:nowrap}
+.k{font-weight:700;color:var(--green)}
+body.quiz .te{color:transparent;border-bottom:3px solid var(--ink);cursor:pointer;position:relative}
+body.quiz .te::after{content:attr(data-base);position:absolute;left:0;bottom:-1.4em;color:var(--sub);white-space:nowrap;font-weight:400;font-size:15px}
+body.quiz .te.open{color:var(--red)}
+body.quiz .te.open::after{content:""}
+.note{font-size:18px;color:var(--sub)}
+.q{font-size:28px;font-weight:700;margin:6px 0 10px}
+.pat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.pat div{border:2px solid var(--line);border-radius:14px;padding:14px 18px;font-size:22px;line-height:1.8}
+.pat b{display:block;font-size:18px}
+.pat small{display:block;font-size:16px;color:var(--sub)}
+.mine{font-size:24px;line-height:2.2}
+.mine span{display:inline-block;min-width:150px;border-bottom:3px solid var(--ink)}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+nav button{font:inherit;font-size:20px;padding:10px 22px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer}
+.dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--line);margin:0 4px}
+.dots span.on{background:var(--ink)}
+.live{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+#obj{font:inherit;font-size:20px;width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:10px;margin-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.chips button{font:inherit;font-size:15px;font-weight:700;padding:6px 2px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+.chips button small{display:block;font-size:12px;font-weight:400;color:var(--sub)}
+.chips button:active{background:#fff1cc}
+.mylist{border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+#acts{margin:0;padding-left:0;list-style:none;font-size:22px;line-height:1.7}
+.hint{font-size:15px;color:var(--sub)}
+.sent{font-size:24px;line-height:1.9;margin-top:8px;border-top:1px solid var(--line);padding-top:6px}
+.sent .j{cursor:pointer;color:var(--green);font-weight:700;border-bottom:2px dotted var(--green)}
+.lbtn{margin-top:8px}.lbtn button{font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--sub);border-radius:8px;background:#fff;cursor:pointer;margin-right:6px}
+@media (max-width:600px){.live{grid-template-columns:1fr}.chips{grid-template-columns:repeat(3,1fr)}.chips button{font-size:14px}#acts{font-size:17px}.sent{font-size:18px}#obj{font-size:16px}}
+.tabs{margin-bottom:6px}.tabs button{font:inherit;font-size:14px;padding:4px 12px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;margin-right:4px}
+.tabs button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.chips button.new{border-style:dashed;border-color:#d9a441}
+.add{display:flex;gap:6px;margin-top:8px}.add input{flex:1;font:inherit;font-size:16px;padding:6px 10px;border:2px solid var(--line);border-radius:10px}
+.add button,.lhead button{font:inherit;font-size:14px;padding:4px 10px;border:1px solid var(--ink);border-radius:8px;background:#fff;cursor:pointer}
+.lhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub);margin-bottom:4px}
+.lhead button.on{background:var(--green);border-color:var(--green);color:#fff}
+#acts li{display:flex;align-items:center;gap:6px}
+#acts li .w{flex:1}#acts li .n{width:1.4em;color:var(--sub)}
+#acts li .tf{font-size:15px;color:var(--red);cursor:pointer}
+#acts li button{font-size:13px;padding:0 6px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+#acts.pick li{cursor:pointer;background:#f3faf5;border-radius:8px;margin-bottom:2px}
+#acts.pick li.got{opacity:.4}
+.pctl{margin-bottom:8px}.pctl button{font:inherit;font-size:16px;padding:6px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;cursor:pointer;margin-right:6px}
+.pctl button.on{background:var(--ink);color:#fff}
+#slots .pn .ko{text-align:center;font-size:18px;font-weight:700;margin-top:2px}
+#slots .cn{font:inherit;border:none;background:none;cursor:pointer;font-size:15px;font-weight:700;color:var(--sub);text-align:center;line-height:1.2;padding:0}
+#slots .cn b{display:block;font-size:30px}
+#slots .cn.kara{color:var(--green)}
+#ans{min-height:2em;visibility:hidden}#ans.show{visibility:visible}
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:10px}
+.pal button{border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;padding:2px;font:inherit;font-size:12px;color:var(--sub)}
+.pal svg{width:100%;height:auto;display:block}
+.on .rise{transform-box:fill-box;transform-origin:50% 100%;animation:rise 2.2s ease-out forwards}
+@keyframes rise{0%{transform:rotate(-80deg)}60%,100%{transform:rotate(0)}}
+.on .tvs{animation:tvs .8s steps(2) infinite}@keyframes tvs{50%{fill:#cde8f8}}
+.on .note1{animation:steam .7s ease-in-out infinite alternate}.on .note2{animation:steam .7s .35s ease-in-out infinite alternate}
+.on .ring{transform-box:fill-box;transform-origin:50% 100%;animation:ring .25s ease-in-out infinite alternate}@keyframes ring{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media (max-width:600px){.pal{grid-template-columns:repeat(4,1fr)}#slots .pn .ko{font-size:12px}#slots .cn{font-size:10px}#slots .cn b{font-size:18px}.pctl button{font-size:13px;padding:4px 8px}}
+/* animations: run only while the panel is on */
+.on .pen{animation:pen 1s ease-in-out infinite alternate}
+@keyframes pen{from{transform:translateX(0)}to{transform:translateX(40px)}}
+.wl{stroke-dasharray:60;stroke-dashoffset:60}
+.on .wl{animation:wl 2s linear forwards}.on .wl2{animation-delay:.8s}
+@keyframes wl{to{stroke-dashoffset:0}}
+.on .out{animation:out 2.2s ease-in-out forwards}
+@keyframes out{0%{transform:translate(0,0)}40%{transform:translate(30px,-10px)}100%{transform:translate(95px,30px)}}
+.on .lvl{transform-box:fill-box;transform-origin:50% 100%;animation:lvl 2.2s ease-in forwards}
+@keyframes lvl{to{transform:scaleY(.15)}}
+.on .steam{animation:steam 1s ease-in-out infinite alternate}
+@keyframes steam{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:translateY(-4px)}}
+.on .pane{animation:pane 1.6s ease-in-out forwards}
+@keyframes pane{to{transform:translateX(-62px)}}
+.sunr{opacity:0}.on .sunr{animation:sunr 1.6s ease-in forwards}
+@keyframes sunr{to{opacity:1}}
+.dr{opacity:0}.on .dr{animation:dr .9s linear infinite}
+.on .dr.b{animation-delay:.3s}.on .dr.c{animation-delay:.6s}
+@keyframes dr{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(55px)}}
+.on .hashi{transform-box:fill-box;transform-origin:100% 0;animation:hashi .6s ease-in-out infinite alternate}
+@keyframes hashi{to{transform:rotate(-18deg)}}
+.on .page{transform-box:fill-box;transform-origin:0 50%;animation:page 1.4s ease-in-out infinite}
+@keyframes page{0%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+.on .door{transform-box:fill-box;transform-origin:0 50%;animation:door 2.2s ease forwards}
+@keyframes door{30%,100%{transform:scaleX(.25)}}
+.on .walk{animation:walk 2.2s ease-in-out forwards}
+@keyframes walk{0%,30%{transform:translateX(0)}100%{transform:translateX(90px)}}
+.on .inc{animation:inc 2.2s ease-in forwards}
+@keyframes inc{0%{transform:translateX(0);opacity:1}70%{transform:translateX(70px);opacity:1}100%{transform:translateX(80px);opacity:0}}
+.on .drive{animation:drive 2.2s ease-in-out forwards}
+@keyframes drive{to{transform:translateX(110px)}}
+@media (max-width:600px){
+ header{padding:10px 14px}header h1{font-size:18px}header .ctl button{font-size:13px;padding:6px 10px;white-space:nowrap}
+ .stage{padding:0 10px 16px}.card{padding:12px 12px;min-height:0}
+ h2{font-size:22px}.q{font-size:20px}.form{font-size:13px}
+ .row{gap:2px}.pn{padding:2px;border-width:2px}.pn .cap{font-size:12px}.arrow{font-size:18px}.arrow.kara{font-size:11px}.arrow.kara b{font-size:18px}
+ .txt{font-size:18px}.note{font-size:14px}
+ .pat{grid-template-columns:1fr}.pat div{font-size:17px}.mine{font-size:17px}.mine span{min-width:90px}
+ nav button{font-size:15px;padding:8px 12px;white-space:nowrap}.dots span{width:8px;height:8px;margin:0 2px}
+ body.quiz .te::after{font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span style="font-size:.6em;color:var(--sub);display:block;font-weight:600">〜て、〜て、〜ます／〜てから</span>まいあさの ルーティン</h1>
+  <div class="ctl"><button id="qz">て形を かくす</button></div>
+</header>
+<div class="stage">
+
+<section class="card show">
+  <div class="top"><div class="num">はじめに</div></div>
+  <h2>しゃちょうの あさ</h2>
+  <div class="q">まいあさ、することは なんですか。3つ おしえて ください。</div>
+  <div class="live">
+    <div>
+      <input id="obj" placeholder="なにを？（れい：おゆを）" autocomplete="off">
+      <div class="tabs"><button class="on" data-t="0">ならった ことば</button><button data-t="1">あたらしい ことば</button></div>
+      <div class="chips" id="chips"></div>
+      <div class="add"><input id="nv" placeholder="ほかの どうし（ます形）" autocomplete="off"><button id="nvb">いれる</button></div>
+    </div>
+    <div class="mylist">
+      <div class="lhead"><span>しゃちょうの あさ</span><button id="ord">じゅんばんを きめる</button></div>
+      <ol id="acts"></ol>
+      <div class="hint" id="hint">ことばを おすと、ここに はいります。じゅんばんは あとで きめても いいです。</div>
+      <div class="sent" id="sent"></div>
+      <div class="lbtn"><button id="clr">ぜんぶ けす</button></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:6px">「、」を おすと「〜て」と「〜てから」が かわります。（쉼표를 누르면 「〜て」↔「〜てから」）</div>
+</section>
+
+<section class="card">
+  <div class="top"><div class="num">1 / 5　6じ</div><div class="form kara">〜てから</div></div>
+  <h2>ベッドの なかで</h2>
+  <div class="row">
+    <div class="pn" data-i="0"><span class="ok">✓ おわり</span><svg viewBox="0 0 240 180">
+      <rect x="20" y="110" width="200" height="40" rx="8" fill="#cfe0f5"/><rect x="20" y="95" width="50" height="22" rx="8" fill="#fff" stroke="#9bb" stroke-width="2"/>
+      <rect x="95" y="40" width="100" height="70" rx="6" fill="#fff" stroke="#888" stroke-width="3"/>
+      <line class="wl" x1="108" y1="62" x2="180" y2="62" stroke="#2f5d8a" stroke-width="4"/><line class="wl wl2" x1="108" y1="82" x2="170" y2="82" stroke="#2f5d8a" stroke-width="4"/>
+      <g class="pen"><line x1="110" y1="95" x2="125" y2="55" stroke="#c8372d" stroke-width="5" stroke-linecap="round"/></g>
+      <text x="198" y="30" class="lab" text-anchor="end">6:00</text>
+    </svg><div class="cap">よていを かく</div></div>
+    <div class="arrow kara"><b>→</b>おわってから</div>
+    <div class="pn" data-i="1"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <rect x="20" y="110" width="140" height="40" rx="8" fill="#cfe0f5"/><line x1="10" y1="170" x2="230" y2="170" stroke="#ccc" stroke-width="3"/>
+      <g class="out fig"><g transform="translate(60,0)"><circle class="head" cx="40" cy="62" r="15"/><line x1="40" y1="77" x2="40" y2="118"/><line x1="40" y1="88" x2="25" y2="108"/><line x1="40" y1="88" x2="55" y2="108"/><line x1="40" y1="118" x2="30" y2="140"/><line x1="40" y1="118" x2="52" y2="140"/></g></g>
+    </svg><div class="cap">ベッドを でる</div></div>
+  </div>
+  <div class="txt"><span class="v" data-i="0">1にちの よていを <span class="te" data-base="かきます">かいて</span><span class="k">から</span>、</span><span class="v" data-i="1">ベッドを でます。</span></div>
+</section>
+
+<section class="card">
+  <div class="top"><div class="num">2 / 5</div><div class="form kara">〜てから</div></div>
+  <h2>ベッドを でたら</h2>
+  <div class="row">
+    <div class="pn" data-i="0"><span class="ok">✓ おわり</span><svg viewBox="0 0 240 180">
+      <rect x="20" y="110" width="140" height="40" rx="8" fill="#cfe0f5"/><line x1="10" y1="170" x2="230" y2="170" stroke="#ccc" stroke-width="3"/>
+      <g class="out fig"><g transform="translate(60,0)"><circle class="head" cx="40" cy="62" r="15"/><line x1="40" y1="77" x2="40" y2="118"/><line x1="40" y1="88" x2="25" y2="108"/><line x1="40" y1="88" x2="55" y2="108"/><line x1="40" y1="118" x2="30" y2="140"/><line x1="40" y1="118" x2="52" y2="140"/></g></g>
+    </svg><div class="cap">ベッドを でる</div></div>
+    <div class="arrow kara"><b>→</b>すぐ</div>
+    <div class="pn" data-i="1"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <path class="steam" d="M105 40 q-8 -12 0 -24 M135 40 q-8 -12 0 -24" stroke="#bbb" stroke-width="4" fill="none"/>
+      <path d="M85 50 h70 l-8 100 h-54z" fill="#fff" stroke="#888" stroke-width="3"/>
+      <path class="lvl" d="M89 70 h62 l-6.4 78 h-49.2z" fill="#cfe8f7"/>
+      <path d="M155 70 q25 0 25 25 t-28 25" stroke="#888" stroke-width="3" fill="none"/>
+      <text x="120" y="172" class="lab" text-anchor="middle">おゆ</text>
+    </svg><div class="cap">おゆを のむ</div></div>
+  </div>
+  <div class="txt"><span class="v" data-i="0">ベッドを <span class="te" data-base="でます">でて</span><span class="k">から</span>、</span><span class="v" data-i="1">すぐ おゆを いっぱい のみます。</span></div>
+</section>
+
+<section class="card">
+  <div class="top"><div class="num">3 / 5</div><div class="form">〜て、〜て、〜ます</div></div>
+  <h2>あさの じゅんび</h2>
+  <div class="row">
+    <div class="pn" data-i="0"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <circle class="sunr" cx="120" cy="80" r="26" fill="#f6c34a"/>
+      <rect x="50" y="30" width="140" height="110" fill="none" stroke="#8a5a2b" stroke-width="6"/>
+      <rect x="53" y="33" width="67" height="104" fill="#dbeaf5" opacity=".9"/>
+      <rect class="pane" x="120" y="33" width="67" height="104" fill="#dbeaf5" opacity=".9" stroke="#8a5a2b" stroke-width="2"/>
+    </svg><div class="cap">まどを あける</div></div>
+    <div class="arrow">→</div>
+    <div class="pn" data-i="1"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <path d="M150 20 v20 h-40" stroke="#888" stroke-width="6" fill="none"/><path d="M85 40 h50 l-8 14 h-34z" fill="#bbb"/>
+      <g fill="#4aa3df"><circle class="dr" cx="95" cy="65" r="4"/><circle class="dr b" cx="110" cy="65" r="4"/><circle class="dr c" cx="125" cy="65" r="4"/><circle class="dr b" cx="102" cy="72" r="4"/><circle class="dr c" cx="118" cy="72" r="4"/></g>
+      <g class="fig"><circle class="head" cx="110" cy="125" r="14"/><line x1="110" y1="139" x2="110" y2="170"/></g>
+    </svg><div class="cap">シャワーを あびる</div></div>
+    <div class="arrow">→</div>
+    <div class="pn" data-i="2"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <ellipse cx="120" cy="150" rx="95" ry="14" fill="#eee"/>
+      <path d="M50 105 a35 35 0 0 0 70 0z" fill="#fff" stroke="#888" stroke-width="3"/><ellipse cx="85" cy="105" rx="35" ry="7" fill="#fafafa" stroke="#888" stroke-width="2"/>
+      <path d="M130 108 a32 30 0 0 0 64 0z" fill="#b5652b"/><ellipse cx="162" cy="108" rx="32" ry="6" fill="#8a4a1f"/>
+      <g class="hashi"><line x1="150" y1="40" x2="95" y2="98" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><line x1="160" y1="44" x2="102" y2="100" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/></g>
+    </svg><div class="cap">あさごはんを たべる</div></div>
+  </div>
+  <div class="txt"><span class="v" data-i="0">まどを <span class="te" data-base="あけます">あけて</span>、</span><span class="v" data-i="1">シャワーを <span class="te" data-base="あびます">あびて</span>、</span><span class="v" data-i="2">あさごはんを たべます。</span></div>
+</section>
+
+<section class="card">
+  <div class="top"><div class="num">4 / 5</div><div class="form">〜て、〜ます</div></div>
+  <h2>じぶんの じかん</h2>
+  <div class="row">
+    <div class="pn" data-i="0"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <path d="M85 30 h70 l-25 35 h-20z" fill="#e8d9c4" stroke="#888" stroke-width="3"/>
+      <g fill="#6b3e1f"><circle class="dr" cx="120" cy="75" r="4"/><circle class="dr b" cx="120" cy="75" r="4"/><circle class="dr c" cx="120" cy="75" r="4"/></g>
+      <path d="M90 120 h60 l-6 45 h-48z" fill="#fff" stroke="#888" stroke-width="3"/><path d="M150 128 q20 0 20 15 t-22 15" stroke="#888" stroke-width="3" fill="none"/>
+      <rect x="93" y="125" width="54" height="10" fill="#6b3e1f"/>
+    </svg><div class="cap">コーヒーを いれる</div></div>
+    <div class="arrow">→</div>
+    <div class="pn" data-i="1"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <path d="M120 50 q-40 -15 -85 0 v100 q45 -15 85 0z" fill="#fff" stroke="#888" stroke-width="3"/>
+      <path d="M120 50 q40 -15 85 0 v100 q-45 -15 -85 0z" fill="#fff" stroke="#888" stroke-width="3"/>
+      <path class="page" d="M120 50 q40 -15 80 0 v100 q-40 -15 -80 0z" fill="#fdf5e3" stroke="#aaa" stroke-width="2"/>
+      <g stroke="#ccc" stroke-width="3"><line x1="50" y1="75" x2="105" y2="70"/><line x1="50" y1="95" x2="105" y2="90"/><line x1="50" y1="115" x2="105" y2="110"/></g>
+    </svg><div class="cap">すきな ほんを よむ</div></div>
+  </div>
+  <div class="txt"><span class="v" data-i="0">コーヒーを <span class="te" data-base="いれます">いれて</span>、</span><span class="v" data-i="1">すきな ほんを よみます。</span></div>
+</section>
+
+<section class="card">
+  <div class="top"><div class="num">5 / 5</div><div class="form">〜て、〜て、〜ます</div></div>
+  <h2>でかける</h2>
+  <div class="row">
+    <div class="pn" data-i="0"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <path d="M20 80 l60 -50 l60 50z" fill="#c8372d"/><rect x="30" y="80" width="100" height="85" fill="#f3e6cf" stroke="#8a5a2b" stroke-width="3"/>
+      <rect x="62" y="105" width="32" height="60" fill="#5a3b20"/><rect class="door" x="62" y="105" width="32" height="60" fill="#8a5a2b"/>
+      <g class="walk fig"><circle class="head" cx="78" cy="112" r="10"/><line x1="78" y1="122" x2="78" y2="148"/><line x1="78" y1="148" x2="70" y2="165"/><line x1="78" y1="148" x2="86" y2="165"/></g>
+    </svg><div class="cap">うちを でる</div></div>
+    <div class="arrow">→</div>
+    <div class="pn" data-i="1"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <path d="M110 125 v-25 l22 -28 h60 l22 28 v25z" fill="#2f5d8a"/><rect x="140" y="80" width="45" height="22" fill="#cfe0f5"/>
+      <circle cx="135" cy="128" r="14" fill="#333"/><circle cx="195" cy="128" r="14" fill="#333"/>
+      <g class="inc fig"><circle class="head" cx="60" cy="90" r="10"/><line x1="60" y1="100" x2="60" y2="126"/><line x1="60" y1="126" x2="52" y2="143"/><line x1="60" y1="126" x2="68" y2="143"/></g>
+      <line x1="10" y1="145" x2="230" y2="145" stroke="#ccc" stroke-width="3"/>
+    </svg><div class="cap">くるまに のる</div></div>
+    <div class="arrow">→</div>
+    <div class="pn" data-i="2"><span class="ok">✓</span><svg viewBox="0 0 240 180">
+      <rect x="185" y="40" width="45" height="105" fill="#d8dde3" stroke="#888" stroke-width="2"/><g fill="#9fb3c8"><rect x="193" y="50" width="10" height="10"/><rect x="211" y="50" width="10" height="10"/><rect x="193" y="70" width="10" height="10"/><rect x="211" y="70" width="10" height="10"/><rect x="193" y="90" width="10" height="10"/><rect x="211" y="90" width="10" height="10"/></g>
+      <text x="207" y="165" class="lab" text-anchor="middle">かいしゃ</text>
+      <g class="drive"><path d="M10 125 v-20 l18 -22 h46 l18 22 v20z" fill="#2f5d8a"/><rect x="34" y="88" width="34" height="16" fill="#cfe0f5"/><circle cx="28" cy="128" r="11" fill="#333"/><circle cx="76" cy="128" r="11" fill="#333"/></g>
+      <line x1="0" y1="145" x2="185" y2="145" stroke="#ccc" stroke-width="3"/>
+    </svg><div class="cap">かいしゃへ いく</div></div>
+  </div>
+  <div class="txt"><span class="v" data-i="0">うちを <span class="te" data-base="でます">でて</span>、</span><span class="v" data-i="1">くるまに <span class="te" data-base="のります">のって</span>、</span><span class="v" data-i="2">かいしゃへ いきます。</span></div>
+</section>
+
+<section class="card" id="prac">
+  <div class="top"><div class="num">あなたの ばん</div><div class="form">ブロック</div></div>
+  <h2>えを みて、にほんごで いって ください</h2>
+  <div class="pctl"><button data-n="2">2つ</button><button data-n="3" class="on">3つ</button><button id="shuf">シャッフル</button><button id="ansb">こたえ</button></div>
+  <div class="row" id="slots"></div>
+  <div class="txt" id="ans"></div>
+  <div class="note">矢印を おすと「〜て」と「〜てから」が かわります。下の えを おすと、じぶんで ブロックを くみたてられます。</div>
+  <div class="pal" id="pal"></div>
+</section>
+
+<nav><button id="pv">← まえ</button><div class="dots" id="dots"></div><button id="nx">つぎ →</button></nav>
+</div>
+<script>
+const cards=[...document.querySelectorAll('.card')];let at=0,timer=null,step=0;
+const dots=document.getElementById('dots');dots.innerHTML=cards.map(()=>'<span></span>').join('');
+function paint(c){const n=c.querySelectorAll('.pn').length;
+  c.querySelectorAll('.pn').forEach(p=>{const i=+p.dataset.i;p.classList.toggle('on',i===step);p.classList.toggle('done',i<step)});
+  c.querySelectorAll('.v').forEach(v=>v.classList.toggle('on',+v.dataset.i===step));
+  return n}
+function run(){clearTimeout(timer);const c=cards[at];
+  // restart CSS animations by cloning panels
+  c.querySelectorAll('.pn svg').forEach(s=>s.replaceWith(s.cloneNode(true)));
+  step=0;const n=c.querySelectorAll('.pn').length;if(!n)return;
+  const tick=()=>{paint(c);step++;timer=setTimeout(step<=n?tick:()=>{step=-1;paint(c);timer=setTimeout(run,700)},step<n?2600:2200)};tick()}
+function show(i){at=(i+cards.length)%cards.length;cards.forEach((c,k)=>c.classList.toggle('show',k===at));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===at));run()}
+document.getElementById('pv').onclick=()=>show(at-1);document.getElementById('nx').onclick=()=>show(at+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(at+1);if(e.key==='ArrowLeft')show(at-1)});
+document.getElementById('qz').onclick=e=>{document.body.classList.toggle('quiz');e.target.classList.toggle('on');document.querySelectorAll('.te').forEach(t=>t.classList.remove('open'))};
+document.addEventListener('click',e=>{if(e.target.classList.contains('te')&&document.body.classList.contains('quiz'))e.target.classList.toggle('open')});
+const V=[["おきます","おきて","일어나다"],["ねます","ねて","자다"],["あけます","あけて","열다"],["しめます","しめて","닫다"],["あびます","あびて","(샤워)하다"],["たべます","たべて","먹다"],["のみます","のんで","마시다"],["つくります","つくって","만들다"],["いれます","いれて","(커피를) 내리다"],["よみます","よんで","읽다"],["かきます","かいて","쓰다"],["みます","みて","보다"],["ききます","きいて","듣다"],["つけます","つけて","켜다"],["けします","けして","끄다"],["します","して","하다"],["さんぽします","さんぽして","산책하다"],["べんきょうします","べんきょうして","공부하다"],["でます","でて","나가다"],["のります","のって","타다"],["おります","おりて","내리다"],["いきます","いって","가다"],["きます","きて","오다"],["かえります","かえって","돌아가다"],["かいます","かって","사다"],["おくります","おくって","보내다"],["かけます","かけて","(전화를) 걸다"],["はじめます","はじめて","시작하다"],["だします","だして","내다"]];
+const N=[["みがきます","みがいて","(이를) 닦다"],["あらいます","あらって","씻다"],["きがえます","きがえて","갈아입다"],["そります","そって","(수염을) 깎다"],["けしょうします","けしょうして","화장하다"],["うんどうします","うんどうして","운동하다"],["ストレッチします","ストレッチして","스트레칭하다"],["ジョギングします","ジョギングして","조깅하다"],["あるきます","あるいて","걷다"],["わかします","わかして","(물을) 끓이다"],["たたみます","たたんで","(이불을) 개다"],["かたづけます","かたづけて","정리하다"],["そうじします","そうじして","청소하다"],["せんたくします","せんたくして","빨래하다"],["いのります","いのって","기도하다"],["めいそうします","めいそうして","명상하다"],["おこします","おこして","깨우다"],["よういします","よういして","준비하다"],["チェックします","チェックして","확인하다"],["しらべます","しらべて","찾아보다"]];
+const II=['お','み','あび','かり','おり','でき','い','き','おき','たり','にっこ'];
+function te(m){m=m.trim();if(!m.endsWith('ます'))return m;const s=m.slice(0,-2),l=s.slice(-1),b=s.slice(0,-1);
+  if(s==='き')return'きて';if(s.endsWith('いき'))return s.slice(0,-1)+'って';
+  if('えけせてねへめれげぜでべぺ'.includes(l)||II.includes(s)||s.endsWith('おき')||s.endsWith('あび'))return s+'て';
+  if('いちり'.includes(l))return b+'って';if('みびに'.includes(l))return b+'んで';
+  if(l==='き')return b+'いて';if(l==='ぎ')return b+'いで';if(l==='し')return b+'して';return s+'て'}
+let acts=[],tab=0,pick=null;
+const chips=document.getElementById('chips'),obj=document.getElementById('obj');
+function chipsDraw(){const L=tab?N:V;chips.innerHTML=L.map((v,i)=>`<button data-i="${i}" class="${tab?'new':''}">${v[0]}<small>${v[2]}</small></button>`).join('')}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=+b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));chipsDraw()});
+function add(v){acts.push({o:obj.value.trim(),v,k:false});obj.value='';obj.focus();draw()}
+chips.onclick=e=>{const b=e.target.closest('button');if(b)add((tab?N:V)[b.dataset.i])};
+const nv=document.getElementById('nv');
+function addNew(){const m=nv.value.trim();if(!m)return;const w=m.endsWith('ます')?m:m+'ます';add([w,te(w),''],true);nv.value=''}
+document.getElementById('nvb').onclick=addNew;nv.onkeydown=e=>{if(e.key==='Enter')addNew()};
+document.getElementById('clr').onclick=()=>{acts=[];pick=null;draw()};
+const ordb=document.getElementById('ord');
+ordb.onclick=()=>{pick=pick?null:[];draw()};
+function draw(){const ol=document.getElementById('acts');ol.classList.toggle('pick',!!pick);ordb.classList.toggle('on',!!pick);
+  ordb.textContent=pick?'おした じゅんに ならびます':'じゅんばんを きめる';
+  ol.innerHTML=acts.map((a,i)=>`<li data-i="${i}" class="${pick&&pick.includes(i)?'got':''}"><span class="n">${pick&&pick.includes(i)?pick.indexOf(i)+1:i+1}.</span><span class="w">${a.o?a.o+' ':''}${a.v[0]}</span><span class="tf" title="て形を なおす">${a.v[1]}</span>${pick?'':`<button data-m="u">▲</button><button data-m="d">▼</button><button data-m="x">×</button>`}</li>`).join('');
+  document.getElementById('hint').style.display=acts.length?'none':'';
+  document.getElementById('sent').innerHTML=acts.length<2?'':acts.map((a,i)=>{const w=(a.o?a.o+' ':'');
+    if(i===acts.length-1)return w+a.v[0]+'。';
+    return w+`<span class="te" data-base="${a.v[0]}">${a.v[1]}</span><span class="j" data-k="${i}">${a.k?'から、':'、'}</span>`}).join('')}
+document.getElementById('acts').onclick=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;
+  if(pick){if(!pick.includes(i))pick.push(i);if(pick.length===acts.length){acts=pick.map(k=>acts[k]);pick=null}draw();return}
+  const m=e.target.dataset.m;
+  if(m==='u'&&i>0)[acts[i-1],acts[i]]=[acts[i],acts[i-1]];
+  else if(m==='d'&&i<acts.length-1)[acts[i+1],acts[i]]=[acts[i],acts[i+1]];
+  else if(m==='x')acts.splice(i,1);
+  else if(e.target.classList.contains('tf')){const t=prompt('て形',acts[i].v[1]);if(t)acts[i].v=[acts[i].v[0],t.trim(),acts[i].v[2]]}
+  draw()};
+document.getElementById('sent').onclick=e=>{const j=e.target.closest('.j');if(j){acts[j.dataset.k].k=!acts[j.dataset.k].k;draw()}};
+chipsDraw();
+const B=[{"o": "", "m": "おきます", "te": "おきて", "ko": "일어나다", "t": 1, "svg": "<svg viewBox=\"0 0 240 180\"><rect x=\"20\" y=\"110\" width=\"200\" height=\"40\" rx=\"8\" fill=\"#cfe0f5\"/><rect x=\"20\" y=\"95\" width=\"50\" height=\"22\" rx=\"8\" fill=\"#fff\" stroke=\"#9bb\" stroke-width=\"2\"/><g class=\"rise fig\"><circle class=\"head\" cx=\"60\" cy=\"72\" r=\"15\"/><line x1=\"60\" y1=\"87\" x2=\"60\" y2=\"112\"/><line x1=\"60\" y1=\"95\" x2=\"80\" y2=\"80\"/></g><text x=\"200\" y=\"40\" class=\"lab\" text-anchor=\"end\">6:00</text><g class=\"steam\"><path d=\"M180 60 l10 -8 M188 72 l12 0 M180 84 l10 8\" stroke=\"#f0a51e\" stroke-width=\"4\"/></g></svg>"}, {"o": "1にちの よていを", "m": "かきます", "te": "かいて", "ko": "하루 일정을 쓰다", "t": 2, "svg": "<svg viewBox=\"0 0 240 180\">\n      <rect x=\"20\" y=\"110\" width=\"200\" height=\"40\" rx=\"8\" fill=\"#cfe0f5\"/><rect x=\"20\" y=\"95\" width=\"50\" height=\"22\" rx=\"8\" fill=\"#fff\" stroke=\"#9bb\" stroke-width=\"2\"/>\n      <rect x=\"95\" y=\"40\" width=\"100\" height=\"70\" rx=\"6\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"3\"/>\n      <line class=\"wl\" x1=\"108\" y1=\"62\" x2=\"180\" y2=\"62\" stroke=\"#2f5d8a\" stroke-width=\"4\"/><line class=\"wl wl2\" x1=\"108\" y1=\"82\" x2=\"170\" y2=\"82\" stroke=\"#2f5d8a\" stroke-width=\"4\"/>\n      <g class=\"pen\"><line x1=\"110\" y1=\"95\" x2=\"125\" y2=\"55\" stroke=\"#c8372d\" stroke-width=\"5\" stroke-linecap=\"round\"/></g>\n      <text x=\"198\" y=\"30\" class=\"lab\" text-anchor=\"end\">6:00</text>\n    </svg>"}, {"o": "ベッドを", "m": "でます", "te": "でて", "ko": "침대에서 나오다", "t": 3, "svg": "<svg viewBox=\"0 0 240 180\">\n      <rect x=\"20\" y=\"110\" width=\"140\" height=\"40\" rx=\"8\" fill=\"#cfe0f5\"/><line x1=\"10\" y1=\"170\" x2=\"230\" y2=\"170\" stroke=\"#ccc\" stroke-width=\"3\"/>\n      <g class=\"out fig\"><g transform=\"translate(60,0)\"><circle class=\"head\" cx=\"40\" cy=\"62\" r=\"15\"/><line x1=\"40\" y1=\"77\" x2=\"40\" y2=\"118\"/><line x1=\"40\" y1=\"88\" x2=\"25\" y2=\"108\"/><line x1=\"40\" y1=\"88\" x2=\"55\" y2=\"108\"/><line x1=\"40\" y1=\"118\" x2=\"30\" y2=\"140\"/><line x1=\"40\" y1=\"118\" x2=\"52\" y2=\"140\"/></g></g>\n    </svg>"}, {"o": "おゆを", "m": "のみます", "te": "のんで", "ko": "따뜻한 물을 마시다", "t": 4, "svg": "<svg viewBox=\"0 0 240 180\">\n      <path class=\"steam\" d=\"M105 40 q-8 -12 0 -24 M135 40 q-8 -12 0 -24\" stroke=\"#bbb\" stroke-width=\"4\" fill=\"none\"/>\n      <path d=\"M85 50 h70 l-8 100 h-54z\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"3\"/>\n      <path class=\"lvl\" d=\"M89 70 h62 l-6.4 78 h-49.2z\" fill=\"#cfe8f7\"/>\n      <path d=\"M155 70 q25 0 25 25 t-28 25\" stroke=\"#888\" stroke-width=\"3\" fill=\"none\"/>\n      <text x=\"120\" y=\"172\" class=\"lab\" text-anchor=\"middle\">おゆ</text>\n    </svg>"}, {"o": "まどを", "m": "あけます", "te": "あけて", "ko": "창문을 열다", "t": 5, "svg": "<svg viewBox=\"0 0 240 180\">\n      <circle class=\"sunr\" cx=\"120\" cy=\"80\" r=\"26\" fill=\"#f6c34a\"/>\n      <rect x=\"50\" y=\"30\" width=\"140\" height=\"110\" fill=\"none\" stroke=\"#8a5a2b\" stroke-width=\"6\"/>\n      <rect x=\"53\" y=\"33\" width=\"67\" height=\"104\" fill=\"#dbeaf5\" opacity=\".9\"/>\n      <rect class=\"pane\" x=\"120\" y=\"33\" width=\"67\" height=\"104\" fill=\"#dbeaf5\" opacity=\".9\" stroke=\"#8a5a2b\" stroke-width=\"2\"/>\n    </svg>"}, {"o": "", "m": "さんぽします", "te": "さんぽして", "ko": "산책하다", "t": 6, "svg": "<svg viewBox=\"0 0 240 180\"><circle cx=\"190\" cy=\"70\" r=\"30\" fill=\"#8fc78f\"/><rect x=\"186\" y=\"95\" width=\"8\" height=\"55\" fill=\"#8a5a2b\"/><line x1=\"0\" y1=\"150\" x2=\"240\" y2=\"150\" stroke=\"#ccc\" stroke-width=\"3\"/><g class=\"walk fig\"><circle class=\"head\" cx=\"40\" cy=\"80\" r=\"12\"/><line x1=\"40\" y1=\"92\" x2=\"40\" y2=\"125\"/><line x1=\"40\" y1=\"100\" x2=\"28\" y2=\"118\"/><line x1=\"40\" y1=\"100\" x2=\"52\" y2=\"118\"/><line x1=\"40\" y1=\"125\" x2=\"30\" y2=\"148\"/><line x1=\"40\" y1=\"125\" x2=\"50\" y2=\"148\"/></g></svg>"}, {"o": "シャワーを", "m": "あびます", "te": "あびて", "ko": "샤워를 하다", "t": 7, "svg": "<svg viewBox=\"0 0 240 180\">\n      <path d=\"M150 20 v20 h-40\" stroke=\"#888\" stroke-width=\"6\" fill=\"none\"/><path d=\"M85 40 h50 l-8 14 h-34z\" fill=\"#bbb\"/>\n      <g fill=\"#4aa3df\"><circle class=\"dr\" cx=\"95\" cy=\"65\" r=\"4\"/><circle class=\"dr b\" cx=\"110\" cy=\"65\" r=\"4\"/><circle class=\"dr c\" cx=\"125\" cy=\"65\" r=\"4\"/><circle class=\"dr b\" cx=\"102\" cy=\"72\" r=\"4\"/><circle class=\"dr c\" cx=\"118\" cy=\"72\" r=\"4\"/></g>\n      <g class=\"fig\"><circle class=\"head\" cx=\"110\" cy=\"125\" r=\"14\"/><line x1=\"110\" y1=\"139\" x2=\"110\" y2=\"170\"/></g>\n    </svg>"}, {"o": "あさごはんを", "m": "たべます", "te": "たべて", "ko": "아침밥을 먹다", "t": 8, "svg": "<svg viewBox=\"0 0 240 180\">\n      <ellipse cx=\"120\" cy=\"150\" rx=\"95\" ry=\"14\" fill=\"#eee\"/>\n      <path d=\"M50 105 a35 35 0 0 0 70 0z\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"3\"/><ellipse cx=\"85\" cy=\"105\" rx=\"35\" ry=\"7\" fill=\"#fafafa\" stroke=\"#888\" stroke-width=\"2\"/>\n      <path d=\"M130 108 a32 30 0 0 0 64 0z\" fill=\"#b5652b\"/><ellipse cx=\"162\" cy=\"108\" rx=\"32\" ry=\"6\" fill=\"#8a4a1f\"/>\n      <g class=\"hashi\"><line x1=\"150\" y1=\"40\" x2=\"95\" y2=\"98\" stroke=\"#8a5a2b\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"160\" y1=\"44\" x2=\"102\" y2=\"100\" stroke=\"#8a5a2b\" stroke-width=\"4\" stroke-linecap=\"round\"/></g>\n    </svg>"}, {"o": "ニュースを", "m": "みます", "te": "みて", "ko": "뉴스를 보다", "t": 8.5, "svg": "<svg viewBox=\"0 0 240 180\"><rect x=\"45\" y=\"30\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#333\"/><rect class=\"tvs\" x=\"55\" y=\"40\" width=\"130\" height=\"80\" fill=\"#9fd0f0\"/><text x=\"120\" y=\"88\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#fff\">NEWS</text><line x1=\"100\" y1=\"130\" x2=\"90\" y2=\"155\" stroke=\"#333\" stroke-width=\"5\"/><line x1=\"140\" y1=\"130\" x2=\"150\" y2=\"155\" stroke=\"#333\" stroke-width=\"5\"/></svg>"}, {"o": "コーヒーを", "m": "いれます", "te": "いれて", "ko": "커피를 내리다", "t": 9, "svg": "<svg viewBox=\"0 0 240 180\">\n      <path d=\"M85 30 h70 l-25 35 h-20z\" fill=\"#e8d9c4\" stroke=\"#888\" stroke-width=\"3\"/>\n      <g fill=\"#6b3e1f\"><circle class=\"dr\" cx=\"120\" cy=\"75\" r=\"4\"/><circle class=\"dr b\" cx=\"120\" cy=\"75\" r=\"4\"/><circle class=\"dr c\" cx=\"120\" cy=\"75\" r=\"4\"/></g>\n      <path d=\"M90 120 h60 l-6 45 h-48z\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"3\"/><path d=\"M150 128 q20 0 20 15 t-22 15\" stroke=\"#888\" stroke-width=\"3\" fill=\"none\"/>\n      <rect x=\"93\" y=\"125\" width=\"54\" height=\"10\" fill=\"#6b3e1f\"/>\n    </svg>"}, {"o": "おんがくを", "m": "ききます", "te": "きいて", "ko": "음악을 듣다", "t": 9.5, "svg": "<svg viewBox=\"0 0 240 180\"><g class=\"fig\"><circle class=\"head\" cx=\"90\" cy=\"95\" r=\"22\"/><line x1=\"90\" y1=\"117\" x2=\"90\" y2=\"170\"/></g><path d=\"M66 92 a24 26 0 0 1 48 0\" stroke=\"#2f5d8a\" stroke-width=\"6\" fill=\"none\"/><rect x=\"60\" y=\"88\" width=\"10\" height=\"16\" rx=\"3\" fill=\"#2f5d8a\"/><rect x=\"110\" y=\"88\" width=\"10\" height=\"16\" rx=\"3\" fill=\"#2f5d8a\"/><g class=\"note1\"><text x=\"150\" y=\"80\" font-size=\"34\" fill=\"#c8372d\">♪</text></g><g class=\"note2\"><text x=\"180\" y=\"110\" font-size=\"30\" fill=\"#2f8a4f\">♫</text></g></svg>"}, {"o": "ほんを", "m": "よみます", "te": "よんで", "ko": "책을 읽다", "t": 10, "svg": "<svg viewBox=\"0 0 240 180\">\n      <path d=\"M120 50 q-40 -15 -85 0 v100 q45 -15 85 0z\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"3\"/>\n      <path d=\"M120 50 q40 -15 85 0 v100 q-45 -15 -85 0z\" fill=\"#fff\" stroke=\"#888\" stroke-width=\"3\"/>\n      <path class=\"page\" d=\"M120 50 q40 -15 80 0 v100 q-40 -15 -80 0z\" fill=\"#fdf5e3\" stroke=\"#aaa\" stroke-width=\"2\"/>\n      <g stroke=\"#ccc\" stroke-width=\"3\"><line x1=\"50\" y1=\"75\" x2=\"105\" y2=\"70\"/><line x1=\"50\" y1=\"95\" x2=\"105\" y2=\"90\"/><line x1=\"50\" y1=\"115\" x2=\"105\" y2=\"110\"/></g>\n    </svg>"}, {"o": "ははに でんわを", "m": "かけます", "te": "かけて", "ko": "어머니께 전화를 걸다", "t": 10.5, "svg": "<svg viewBox=\"0 0 240 180\"><g class=\"ring\"><rect x=\"95\" y=\"35\" width=\"55\" height=\"105\" rx=\"10\" fill=\"#333\"/><rect x=\"101\" y=\"47\" width=\"43\" height=\"75\" fill=\"#9fd0f0\"/></g><g class=\"steam\"><path d=\"M165 60 q12 15 0 30 M178 50 q20 25 0 50\" stroke=\"#2f8a4f\" stroke-width=\"4\" fill=\"none\"/></g><text x=\"120\" y=\"165\" class=\"lab\" text-anchor=\"middle\">もしもし</text></svg>"}, {"o": "うちを", "m": "でます", "te": "でて", "ko": "집을 나가다", "t": 11, "svg": "<svg viewBox=\"0 0 240 180\">\n      <path d=\"M20 80 l60 -50 l60 50z\" fill=\"#c8372d\"/><rect x=\"30\" y=\"80\" width=\"100\" height=\"85\" fill=\"#f3e6cf\" stroke=\"#8a5a2b\" stroke-width=\"3\"/>\n      <rect x=\"62\" y=\"105\" width=\"32\" height=\"60\" fill=\"#5a3b20\"/><rect class=\"door\" x=\"62\" y=\"105\" width=\"32\" height=\"60\" fill=\"#8a5a2b\"/>\n      <g class=\"walk fig\"><circle class=\"head\" cx=\"78\" cy=\"112\" r=\"10\"/><line x1=\"78\" y1=\"122\" x2=\"78\" y2=\"148\"/><line x1=\"78\" y1=\"148\" x2=\"70\" y2=\"165\"/><line x1=\"78\" y1=\"148\" x2=\"86\" y2=\"165\"/></g>\n    </svg>"}, {"o": "くるまに", "m": "のります", "te": "のって", "ko": "차를 타다", "t": 12, "svg": "<svg viewBox=\"0 0 240 180\">\n      <path d=\"M110 125 v-25 l22 -28 h60 l22 28 v25z\" fill=\"#2f5d8a\"/><rect x=\"140\" y=\"80\" width=\"45\" height=\"22\" fill=\"#cfe0f5\"/>\n      <circle cx=\"135\" cy=\"128\" r=\"14\" fill=\"#333\"/><circle cx=\"195\" cy=\"128\" r=\"14\" fill=\"#333\"/>\n      <g class=\"inc fig\"><circle class=\"head\" cx=\"60\" cy=\"90\" r=\"10\"/><line x1=\"60\" y1=\"100\" x2=\"60\" y2=\"126\"/><line x1=\"60\" y1=\"126\" x2=\"52\" y2=\"143\"/><line x1=\"60\" y1=\"126\" x2=\"68\" y2=\"143\"/></g>\n      <line x1=\"10\" y1=\"145\" x2=\"230\" y2=\"145\" stroke=\"#ccc\" stroke-width=\"3\"/>\n    </svg>"}, {"o": "かいしゃへ", "m": "いきます", "te": "いって", "ko": "회사에 가다", "t": 13, "svg": "<svg viewBox=\"0 0 240 180\">\n      <rect x=\"185\" y=\"40\" width=\"45\" height=\"105\" fill=\"#d8dde3\" stroke=\"#888\" stroke-width=\"2\"/><g fill=\"#9fb3c8\"><rect x=\"193\" y=\"50\" width=\"10\" height=\"10\"/><rect x=\"211\" y=\"50\" width=\"10\" height=\"10\"/><rect x=\"193\" y=\"70\" width=\"10\" height=\"10\"/><rect x=\"211\" y=\"70\" width=\"10\" height=\"10\"/><rect x=\"193\" y=\"90\" width=\"10\" height=\"10\"/><rect x=\"211\" y=\"90\" width=\"10\" height=\"10\"/></g>\n      <text x=\"207\" y=\"165\" class=\"lab\" text-anchor=\"middle\">かいしゃ</text>\n      <g class=\"drive\"><path d=\"M10 125 v-20 l18 -22 h46 l18 22 v20z\" fill=\"#2f5d8a\"/><rect x=\"34\" y=\"88\" width=\"34\" height=\"16\" fill=\"#cfe0f5\"/><circle cx=\"28\" cy=\"128\" r=\"11\" fill=\"#333\"/><circle cx=\"76\" cy=\"128\" r=\"11\" fill=\"#333\"/></g>\n      <line x1=\"0\" y1=\"145\" x2=\"185\" y2=\"145\" stroke=\"#ccc\" stroke-width=\"3\"/>\n    </svg>"}];
+let pn=3,cur=[],kk=[];
+const slots=document.getElementById('slots'),ans=document.getElementById('ans');
+function pdraw(){slots.innerHTML=cur.map((b,i)=>(i?`<button class="cn ${kk[i-1]?'kara':''}" data-k="${i-1}"><b>→</b>${kk[i-1]?'-고 나서':'-고'}</button>`:'')+`<div class="pn" data-i="${i}">${B[b].svg}<div class="ko">${B[b].ko}</div></div>`).join('');
+  ans.classList.remove('show');
+  ans.innerHTML=cur.map((b,i)=>{const x=B[b],w=x.o?x.o+' ':'';return `<span class="v" data-i="${i}">`+(i===cur.length-1?w+x.m+'。':w+`<span class="te" data-base="${x.m}">${x.te}</span>`+(kk[i]?'<span class="k">から</span>、':'、'))+'</span>'}).join('');
+  if(cards[at].id==='prac')run()}
+function shuffle(){const idx=[...B.keys()].sort(()=>Math.random()-.5);let pick=[];
+  for(const i of idx){if(pick.length===pn)break;if(pick.some(j=>B[j].m===B[i].m&&B[j].o===B[i].o))continue;pick.push(i)}
+  cur=pick.sort((a,b)=>B[a].t-B[b].t);kk=cur.slice(1).map(()=>false);if(Math.random()<.5)kk[Math.floor(Math.random()*kk.length)]=true;pdraw()}
+document.querySelectorAll('.pctl button[data-n]').forEach(b=>b.onclick=()=>{pn=+b.dataset.n;document.querySelectorAll('.pctl button[data-n]').forEach(x=>x.classList.toggle('on',x===b));shuffle()});
+document.getElementById('shuf').onclick=shuffle;
+document.getElementById('ansb').onclick=()=>ans.classList.toggle('show');
+slots.onclick=e=>{const c=e.target.closest('.cn');if(c){kk[c.dataset.k]=!kk[c.dataset.k];pdraw()}};
+const pal=document.getElementById('pal');pal.innerHTML=B.map((b,i)=>`<button data-i="${i}">${b.svg}${b.ko}</button>`).join('');
+let fresh=true;
+pal.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(fresh||cur.length>=3){cur=[];kk=[];fresh=false}cur.push(+b.dataset.i);if(cur.length>1)kk.push(false);pdraw()};
+document.getElementById('shuf').addEventListener('click',()=>fresh=true);
+shuffle();
+show(0);
+</script>
+</body>
+</html>
