@@ -53,6 +53,7 @@ nav.bar button{font-size:18px;padding:12px 22px}
 .bank button.ng{border-color:var(--red);background:#fde8e8}
 .tg{font-size:22px;color:var(--sub);visibility:hidden}.tg.on{visibility:visible}
 .pt{font-size:24px;font-weight:700;border:2px solid var(--red);border-radius:12px;padding:8px 20px;visibility:hidden}.pt.on{visibility:visible}
+rt{font-size:.5em}
 </style>
 </head>
 <body>
@@ -60,7 +61,7 @@ nav.bar button{font-size:18px;padding:12px 22px}
 <main id="m"></main>
 <script src="data.js"></script>
 <script>
-const $=s=>document.querySelector(s), E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s), R=s=>E(s).replace(/(?:｜([^｜{]+)|([\u3400-\u9fff々]+))\{([^}]+)\}/g,(m,a,b,r)=>`<ruby>${a||b}<rt>${r}</rt></ruby>`), E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const COVER=`<svg viewBox="0 0 360 300" width="320" height="267" aria-hidden="true">
  <rect width="360" height="300" rx="24" fill="#eef2f7"/>
  <ellipse cx="180" cy="262" rx="120" ry="14" fill="#000" opacity=".08"/>
@@ -103,18 +104,18 @@ function show(i){
   $('#hd').textContent=`第${L.no}回　${at+1}/${cards.length}`;
   let h=`<div class="card"><div class="tag ja">${E(c.label)}</div>`;
   if(c.t==='q'){
-    const q=E(c.it.q).replace(/［(.+?)］/g,(m,a)=>`<span class="blank">${a}</span>`);
+    const q=R(c.it.q).replace(/［(.+?)］/g,(m,a)=>`<span class="blank">${a}</span>`);
     h+=`<div class="q ja">${q}</div>${c.it.bank?`<div class="ja" style="margin:10px 0;font-size:1.3em;color:#555">［ ${E(c.it.bank)} ］</div>`:''}<div class="ko">${E(c.it.ko)}</div><div class="rule ja">${E(c.it.rule)}</div>`;
   } else if(c.t==='r'){
-    h+=`<div class="rc${c.g2.card.length>3?' many':''}">`+c.g2.card.map((r,k)=>`<div class="w ja" style="color:${k%2?'var(--green)':'var(--red)'}">${E(r[0])}</div><div><div class="why">${E(r[2])}</div><div class="ex ja">${E(r[1])}</div></div>`).join('')+'</div>';
+    h+=`<div class="rc${c.g2.card.length>3?' many':''}">`+c.g2.card.map((r,k)=>`<div class="w ja" style="color:${k%2?'var(--green)':'var(--red)'}">${E(r[0])}</div><div><div class="why">${E(r[2])}</div><div class="ex ja">${R(r[1])}</div></div>`).join('')+'</div>';
   } else if(c.ex.parts){
     const ex=c.ex, pool=[...ex.parts.map((w,k)=>({w,k})),...(ex.extra||[]).map(w=>({w,k:-1}))].sort(()=>Math.random()-.5);
-    h+=`<div class="ex-s ja">${ex.parts.map(w=>`<span class="slot">${E(w)}</span>`).join(' ')}</div>
-    <div class="bank ja">${pool.map(o=>`<button data-k="${o.k}">${E(o.w)}</button>`).join('')}</div>
+    h+=`<div class="ex-s ja">${ex.parts.map(w=>`<span class="slot">${R(w)}</span>`).join(' ')}</div>
+    <div class="bank ja">${pool.map(o=>`<button data-k="${o.k}">${R(o.w)}</button>`).join('')}</div>
     <div class="tg" id="tko">${E(ex.ko)}</div><div class="pt ja" id="tpt">${E(ex.point||'')}</div>
     <div><button id="bko">한국어</button> <button id="bpt">포인트</button> <button id="brs">처음부터</button></div>`;
   } else {
-    h+=`<div class="ex-s ja">${c.ex.s.split(' ').map(w=>`<span class="wd">${E(w)}</span>`).join(' ')}</div><div class="ko">${E(c.ex.ko)}</div>
+    h+=`<div class="ex-s ja">${c.ex.s.split(' ').map(w=>`<span class="wd">${R(w)}</span>`).join(' ')}</div><div class="ko">${E(c.ex.ko)}</div>
     <div><button id="hideAll">다 숨기기</button> <button id="showAll">다 보기</button></div>`;
   }
   h+=`</div><nav class="bar"><button id="pv">← 이전</button><span class="hint">${c.t==='e'&&c.ex.parts?'단어를 순서대로 누르세요（→ 키：다음 단어）':'빈칸을 클릭하면 답이 나와요'}</span><button id="nx">다음 →</button></nav>`;
