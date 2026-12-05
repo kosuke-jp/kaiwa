@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일본어 교재 모음 · 야마다 선생님</title>
+<meta property="og:title" content="일본어 교재 모음 · 야마다 선생님"><meta property="og:description" content="수업에서 쓴 교재를 한곳에 모았어요. 복습할 때 여기서 열어 보세요.">
+<meta property="og:image" content="https://kosuke-jp.github.io/kaiwa/menu/card.png">
+<style>
+:root{--navy:#1f3a5f;--sub:#5b6470;--line:#e4e1da}
+*{box-sizing:border-box}body{margin:0;font-family:"Malgun Gothic","Noto Sans KR","Noto Sans JP",sans-serif;background:#fbfaf7;color:#1b1f24}
+header{background:var(--navy);color:#fff;padding:20px 18px}header h1{margin:0;font-size:22px}header p{margin:6px 0 0;font-size:14px;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:12px 16px 40px}
+h2{font-size:17px;margin:22px 0 8px;border-left:5px solid var(--navy);padding-left:8px}
+.it{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;text-decoration:none;color:inherit}
+.it b{display:block;font-size:17px;font-family:"Noto Sans JP",sans-serif}.it small{color:var(--sub);font-size:13px}
+.tag{float:right;font-size:12px;color:var(--navy);background:#eef2f7;border-radius:10px;padding:2px 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid .it{margin:0}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>일본어 교재 모음</h1><p>야마다 선생님 수업에서 쓴 교재예요. 복습할 때 여기서 열어 보세요.</p></header>
+<main id="m"></main><script>
+const SHEET="1ksD_fTMoDJk33HO2XSjzHotIPCYBnjjFbphge7WczbM";
+const FALLBACK=[[true, "練習・スライド", "て形 フラッシュカード", "제14〜16과 동사 22개 · ます형 → て형", "https://kosuke-jp.github.io/kaiwa/tekei/"], [true, "練習・スライド", "まいあさの ルーティン", "〜て、〜て／〜てから · 움직이는 그림", "https://kosuke-jp.github.io/kaiwa/asa/"], [true, "練習・スライド", "にほん さんぽ ストーリー① じんじゃの おまいり", "신사 참배 방법 · て형 연습", "https://kosuke-jp.github.io/kaiwa/jinja/"], [true, "練習・スライド", "助詞「に」と「で」の使い分け", "開く・出す・オープンする・やる · 가게를 내다/하다", "https://kosuke-jp.github.io/kaiwa/nide/"], [true, "練習・スライド", "ソルヤミョクへの いきかた", "장면 슬라이드 · 길 안내", "https://kosuke-jp.github.io/kaiwa/scene/#soruyamyoku"], [true, "サプリ", "第15回　かんじ デビュー：に・で・を ＋ 〜て ください", "12/3", "https://kosuke-jp.github.io/kaiwa/supple/#15"], [true, "サプリ", "第14回　に・で・を：ひとつの 文で くらべる", "12/1", "https://kosuke-jp.github.io/kaiwa/supple/#14"], [true, "サプリ", "第13回　に／で・いくつ／どのくらい・あまり・〜く なかった", "11/24", "https://kosuke-jp.github.io/kaiwa/supple/#13"], [true, "サプリ", "第12回　どこか・どこにも／〜に いきます／〜たい", "11/21", "https://kosuke-jp.github.io/kaiwa/supple/#12"], [true, "サプリ", "第11回　なにも・ばしょの ことば・あのう、すみません", "11/17", "https://kosuke-jp.github.io/kaiwa/supple/#11"], [true, "サプリ", "第10回　ぎもんし・ふくし・どこも", "11/12", "https://kosuke-jp.github.io/kaiwa/supple/#10"], [true, "サプリ", "第9回　ばしょ ＋ で／に", "11/10", "https://kosuke-jp.github.io/kaiwa/supple/#9"], [true, "音声", "第15回　제15・16과", "12월 첫째 주 (12/1·12/3 수업)", "https://kosuke-jp.github.io/kaiwa/#15"], [true, "音声", "第10回　제11・12과", "11월 12일(목) 수업", "https://kosuke-jp.github.io/kaiwa/#10"], [true, "音声", "第9回　제9・10과", "11월 10일(화) 수업", "https://kosuke-jp.github.io/kaiwa/#9"], [true, "音声", "第8回　제9과", "11월 5일(목) 수업", "https://kosuke-jp.github.io/kaiwa/#8"], [true, "音声", "第7回　제7・8과", "11월 3일(화) 수업", "https://kosuke-jp.github.io/kaiwa/#7"]];
+const SEC=[["練習・スライド","연습・슬라이드","grid"],["サプリ","오늘의 서플리먼트",""],["音声","회화 연습（음성）",""]];
+const TAG={"練習・スライド":"연습","サプリ":"서플","音声":"음성"};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(rows){
+  const m=document.getElementById("m");
+  m.innerHTML=SEC.map(([k,ko,cl])=>{const it=rows.filter(r=>r[0]===true&&r[1]===k&&r[2]&&r[4]);
+    if(!it.length)return"";
+    return `<h2>${ko}</h2><div class="${cl}">`+it.map(r=>`<a class="it" href="${esc(r[4])}"><span class="tag">${TAG[k]}</span><b>${esc(r[2])}</b><small>${esc(r[3])}</small></a>`).join("")+"</div>"}).join("");
+}
+render(FALLBACK);
+fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("パネル")}&headers=1&t=${Date.now()}`)
+ .then(r=>r.text()).then(t=>{const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+   const rows=j.table.rows.map(r=>[0,1,2,3,4].map(i=>r.c[i]?r.c[i].v:null));
+   if(rows.some(r=>r[2]))render(rows);}).catch(()=>{});
+</script></body></html>

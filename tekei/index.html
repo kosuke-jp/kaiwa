@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>て形 フラッシュカード · 야마다 선생님</title>
+<meta property="og:title" content="て形 フラッシュカード（제14〜16과）"><meta property="og:description" content="ます형을 보고 て형으로 바꿔 말해 보세요">
+<style>
+:root{--navy:#1f3a5f;--red:#d9534f;--green:#2f8a4f;--sub:#5b6470;--tint:#eef2f7}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans JP","Malgun Gothic",sans-serif;background:#fbfaf7;color:#1b1f24}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--navy);color:#fff}
+header b{font-size:18px}header button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid #fff;background:none;color:#fff;cursor:pointer;margin-left:4px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #e4e1da;border-radius:18px;min-height:360px;padding:22px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.meta{font-size:14px;color:var(--sub)}.g{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--tint);color:var(--navy);font-weight:700;margin-right:6px}
+.masu{font-size:44px;font-weight:800}.kanji{font-size:18px;color:var(--sub)}.ko{font-size:20px}
+.te{font-size:44px;font-weight:800}.te span{color:var(--red)}
+.ex{font-size:20px;line-height:1.6}.exko{font-size:16px;color:var(--sub)}.rl{display:inline-block;margin:0 auto;border:2px solid var(--red);border-radius:10px;padding:4px 14px;font-weight:700;color:var(--red)}
+.hint{font-size:14px;color:var(--sub)}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+nav button{font:inherit;font-size:17px;padding:10px 18px;border-radius:12px;border:2px solid var(--navy);background:#fff;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:17px;background:#fff}td{padding:10px;border-bottom:1px solid #e4e1da}
+td:first-child{font-weight:700;color:var(--red);white-space:nowrap}tr.g2 td:first-child{color:var(--green)}
+#rule{display:none}#rule.on{display:block}
+</style></head><body>
+<header><b>て形 フラッシュカード</b><div><button id="mix">섞기</button><button id="rb">만드는 법</button></div></header>
+<main>
+<div id="rule"><table>
+<tr><td>I い・ち・り</td><td>→ って</td><td>かいます → かって</td></tr>
+<tr><td>I み・び・に</td><td>→ んで</td><td>のみます → のんで</td></tr>
+<tr><td>I き／ぎ</td><td>→ いて／いで</td><td>かきます → かいて</td></tr>
+<tr><td>I し</td><td>→ して</td><td>はなします → はなして</td></tr>
+<tr><td>I 例外</td><td>いきます → いって</td><td></td></tr>
+<tr class="g2"><td>II</td><td>ます → て</td><td>たべて／かりて</td></tr>
+<tr class="g2"><td>III</td><td>きます → きて</td><td>します → して</td></tr>
+</table><p class="hint">다시 누르면 카드로 돌아가요.</p></div>
+<div id="cardbox"><div class="card" id="card"></div>
+<nav><button id="pv">← 이전</button><span class="hint" id="pos"></span><button id="nx">다음 →</button></nav></div>
+</main>
+<script>
+const V=[["まちます", "待ちます", "I", "14", "기다리다", "ま", "って", "ちょっと まって ください。", "잠깐 기다려 주세요.", "い・ち・り → って"], ["かえります", "帰ります", "I", "14", "돌아가다", "かえ", "って", "うちへ かえって、ばんごはんを たべます。", "집에 돌아가서 저녁을 먹어요.", "い・ち・り → って"], ["のります", "乗ります", "I", "16", "타다", "の", "って", "ちかてつに のって、なかめぐろへ いきます。", "지하철을 타고 나카메구로에 가요.", "い・ち・り → って"], ["つくります", "作ります", "I", "15", "만들다", "つく", "って", "みせで キムチを つくって います。", "가게에서 김치를 만들고 있어요.", "い・ち・り → って"], ["しります", "知ります", "I", "15", "알다", "し", "って", "ミラーさんを しって いますか。……いいえ、しりません。", "밀러 씨를 알아요? ……아니요, 몰라요.", "い・ち・り → って"], ["すいます", "吸います", "I", "15", "피우다", "す", "って", "ここで たばこを すっては いけません。", "여기서 담배를 피우면 안 돼요.", "い・ち・り → って"], ["うります", "売ります", "I", "15", "팔다", "う", "って", "スーパーで キムチを うって います。", "슈퍼에서 김치를 팔고 있어요.", "い・ち・り → って"], ["のみます", "飲みます", "I", "14", "마시다", "の", "んで", "どうぞ のんで ください。", "어서 드세요.", "み・び・に → んで"], ["すみます", "住みます", "I", "15", "살다", "す", "んで", "プサンに すんで います。", "부산에 살고 있어요.", "み・び・に → んで"], ["かきます", "書きます", "I", "14", "쓰다", "か", "いて", "ここに なまえを かいて ください。", "여기에 이름을 써 주세요.", "き → いて"], ["おきます", "置きます", "I", "15", "두다, 놓다", "お", "いて", "ここに にもつを おいても いいですか。", "여기에 짐을 놓아도 돼요?", "き → いて"], ["はたらきます", "働きます", "I", "15", "일하다", "はたら", "いて", "プサンで はたらいて います。", "부산에서 일하고 있어요.", "き → いて"], ["いそぎます", "急ぎます", "I", "14", "서두르다", "いそ", "いで", "すみませんが、いそいで ください。", "죄송하지만 서둘러 주세요.", "ぎ → いで"], ["はなします", "話します", "I", "14", "이야기하다", "はな", "して", "もう すこし ゆっくり はなして ください。", "조금 더 천천히 말해 주세요.", "し → して"], ["いきます", "行きます", "I", "14", "가다", "い", "って", "なかめぐろへ いって、みせを みます。", "나카메구로에 가서 가게를 봐요.", "例外：いきます → いって"], ["みせます", "見せます", "II", "14", "보여 주다", "みせ", "て", "メニューを みせて ください。", "메뉴를 보여 주세요.", "II：ます → て"], ["おります", "降ります", "II", "16", "내리다", "おり", "て", "なかめぐろで おりて ください。", "나카메구로에서 내려 주세요.", "II：ます → て"], ["かります", "借ります", "II", "15", "빌리다", "かり", "て", "この かさを かりても いいですか。", "이 우산을 빌려도 돼요?", "II：ます → て（「り」でも IIグループ）"], ["きます", "来ます", "III", "14", "오다", "", "きて", "また きて ください。", "또 와 주세요.", "III：きます → きて"], ["でんわします", "電話します", "III", "16", "전화하다", "でんわ", "して", "でんわしてから、いきます。", "전화하고 나서 갈게요.", "III：します → して"], ["けっこんします", "結婚します", "III", "15", "결혼하다", "けっこん", "して", "わたしは けっこんして います。", "저는 결혼했어요.", "III：します → して"], ["けんきゅうします", "研究します", "III", "15", "연구하다", "けんきゅう", "して", "だいがくで けいざいを けんきゅうして います。", "대학에서 경제를 연구하고 있어요.", "III：します → して"]];
+let order=V.map((_,i)=>i),at=0,back=false;
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function draw(){const v=V[order[at]],[masu,kanji,g,ka,ko,stem,end,ex,exko,rl]=v;
+ document.getElementById('pos').textContent=(at+1)+' / '+V.length;
+ document.getElementById('card').innerHTML=!back?
+  `<div class="meta"><span class="g">${g}</span>제${ka}과</div><div class="masu">${esc(masu)}</div><div class="kanji">${esc(kanji)}</div><div class="ko">${esc(ko)}</div><div class="hint">て형으로 말해 보세요 → 카드를 누르면 답</div>`:
+  `<div class="meta"><span class="g">${g}</span>${esc(masu)}</div><div class="te">${esc(stem)}<span>${esc(end)}</span></div><div class="ex">${esc(ex)}</div><div class="exko">${esc(exko)}</div><div class="rl">${esc(rl)}</div>`}
+function go(d){at=(at+d+V.length)%V.length;back=false;draw()}
+document.getElementById('card').onclick=()=>{back=!back;draw()};
+document.getElementById('nx').onclick=()=>back?go(1):(back=true,draw());
+document.getElementById('pv').onclick=()=>go(-1);
+document.getElementById('mix').onclick=()=>{order.sort(()=>Math.random()-.5);at=0;back=false;draw()};
+document.getElementById('rb').onclick=()=>{document.getElementById('rule').classList.toggle('on');document.getElementById('cardbox').style.display=document.getElementById('rule').classList.contains('on')?'none':''};
+document.getElementById('rule').onclick=()=>document.getElementById('rb').click();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('nx').click()}if(e.key==='ArrowLeft')go(-1)});
+draw();
+</script></body></html>
