@@ -21,6 +21,7 @@ td:first-child{font-weight:700;color:var(--red);white-space:nowrap}tr.g2 td:firs
 #rule{display:none}#rule.on{display:block}
 @media(max-width:600px){body{min-height:100dvh}main{padding:10px 12px 80px}.card{min-height:calc(100dvh - 150px)}.masu,.te{font-size:38px}
  nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:#fff;border-top:1px solid #e4e1da;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3}}
+@media(max-width:600px){table{font-size:14px}td{padding:7px 6px}}
 </style></head><body>
 <header><b>て形 フラッシュカード</b><div><button id="mix">섞기</button><button id="rb">만드는 법</button></div></header>
 <main>
@@ -54,4 +55,5 @@ document.getElementById('rb').onclick=()=>{document.getElementById('rule').class
 document.getElementById('rule').onclick=()=>document.getElementById('rb').click();
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('nx').click()}if(e.key==='ArrowLeft')go(-1)});
 draw();
-</script></body></html>
+</script><script src="../fit.js"></script>
+</body></html>

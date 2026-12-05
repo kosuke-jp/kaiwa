@@ -71,7 +71,7 @@ ruby{ruby-position:over}
  .tg{font-size:15px}.pt{font-size:15px;padding:6px 12px}
  nav.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3;gap:8px}
  nav.bar button{font-size:16px;padding:10px 16px;white-space:nowrap}
- .hint{font-size:11px}
+ .hint{font-size:12px}
  .cover{min-height:auto;gap:12px}.cover svg{width:200px;height:auto}.cover h1{font-size:28px}.cover p{font-size:16px}.cover .start{font-size:18px;padding:12px 24px;margin-top:14px}
  .toc button b{font-size:18px}
 }
@@ -173,5 +173,6 @@ $('#tocb').onclick=toc;
 const want=+location.hash.slice(1); L=LESSONS.find(l=>l.no===want)||LESSONS[LESSONS.length-1];
 build(); cover();
 </script>
+<script src="../fit.js"></script>
 </body>
 </html>

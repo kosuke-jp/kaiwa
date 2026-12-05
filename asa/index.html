@@ -147,6 +147,7 @@ nav button{font:inherit;font-size:20px;padding:10px 22px;border-radius:12px;bord
  body.quiz .te::after{font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:600px){.chips{max-height:132px;overflow-y:auto}.mylist{padding:6px 10px}#acts{max-height:150px;overflow-y:auto}.pal{display:flex;overflow-x:auto;gap:6px;padding-bottom:4px}.pal button{flex:0 0 74px}.q{margin:4px 0 6px}}
 </style>
 </head>
 <body>
@@ -380,5 +381,6 @@ document.getElementById('shuf').addEventListener('click',()=>fresh=true);
 shuffle();
 show(0);
 </script>
+<script src="../fit.js"></script>
 </body>
 </html>
