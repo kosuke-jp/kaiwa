@@ -20,7 +20,18 @@ table{width:100%;border-collapse:collapse;font-size:17px}td,th{border-bottom:1px
 .hint{display:inline-block;background:var(--tint);border-radius:10px;padding:6px 12px;font-size:16px;visibility:hidden}.hint.on{visibility:visible}
 .btns button,nav button{font:inherit;font-size:16px;padding:8px 14px;border-radius:10px;border:2px solid var(--navy);background:#fff;cursor:pointer;margin-right:6px}
 nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.pos{color:var(--sub);font-size:14px}
-@media(max-width:600px){h1{font-size:22px}h2{font-size:19px}.q{font-size:19px}.two{grid-template-columns:1fr}table{font-size:14px}.pp{font-size:18px}}
+@media(max-width:600px){
+ body{min-height:100dvh}header{padding:8px 12px}header b{font-size:15px}header span{font-size:12px}
+ main{padding:8px 10px 76px}
+ .card{padding:14px 12px;min-height:calc(100dvh - 130px)}
+ h1{font-size:22px}h2{font-size:18px;margin-bottom:10px}.ko{font-size:13px}
+ .two{grid-template-columns:1fr 1fr;gap:8px}
+ .box{padding:8px 6px;border-width:2px}.box svg{width:64px;height:52px}.box .p{font-size:30px}.box b{font-size:15px}.box div{font-size:14px}.box .ko{font-size:12.5px}
+ table{font-size:13px}td,th{padding:7px 4px}th{font-size:11px}.pp{font-size:18px}
+ .q{font-size:20px;margin:12px 0}.hint{font-size:14px}
+ nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3}
+ nav button{padding:9px 16px}
+}
 </style></head><body>
 <header><b>「に」と「で」の使い分け</b><span>초급 일본어 문법 드릴</span></header>
 <main>
