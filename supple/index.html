@@ -51,6 +51,7 @@ nav.bar button{font-size:18px;padding:12px 22px}
 .bank button{font-size:26px;padding:8px 16px}
 .bank button:disabled{opacity:.25;cursor:default}
 .bank button.ng{border-color:var(--red);background:#fde8e8}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px}.opts span{border:1.5px solid var(--line);border-radius:999px;padding:4px 16px;font-size:24px;color:#555;white-space:nowrap}
 .tg{font-size:22px;color:var(--sub);visibility:hidden}.tg.on{visibility:visible}
 .pt{font-size:24px;font-weight:700;border:2px solid var(--red);border-radius:12px;padding:8px 20px;visibility:hidden}.pt.on{visibility:visible}
 rt{font-size:.5em;line-height:1}
@@ -68,6 +69,7 @@ ruby{ruby-position:over}
  .rc{gap:12px 14px}.rc .w,.rc.many .w{font-size:36px}.rc .why,.rc.many .why{font-size:17px}.rc .ex,.rc.many .ex{font-size:15px}
  .ex-s{font-size:24px}
  .bank{gap:6px}.bank button{font-size:17px;padding:6px 10px}
+ .opts{gap:6px}.opts span{font-size:16px;padding:3px 12px}
  .tg{font-size:15px}.pt{font-size:15px;padding:6px 12px}
  nav.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3;gap:8px}
  nav.bar button{font-size:16px;padding:10px 16px;white-space:nowrap}
@@ -126,7 +128,7 @@ function show(i){
   let h=`<div class="card"><div class="tag ja">${E(c.label)}</div>`;
   if(c.t==='q'){
     const q=R(c.it.q).replace(/［(.+?)］/g,(m,a)=>`<span class="blank">${a}</span>`);
-    h+=`<div class="q ja">${q}</div>${c.it.bank?`<div class="ja" style="margin:10px 0;font-size:1.3em;color:#555">［ ${E(c.it.bank)} ］</div>`:''}<div class="ko">${E(c.it.ko)}</div><div class="rule ja">${E(c.it.rule)}</div>`;
+    h+=`<div class="q ja">${q}</div>${c.it.bank?`<div class="opts ja">${c.it.bank.split('・').map(w=>`<span>${R(w)}</span>`).join('')}</div>`:''}<div class="ko">${E(c.it.ko)}</div><div class="rule ja">${E(c.it.rule)}</div>`;
   } else if(c.t==='r'){
     h+=`<div class="rc${c.g2.card.length>3?' many':''}">`+c.g2.card.map((r,k)=>`<div class="w ja" style="color:${k%2?'var(--green)':'var(--red)'}">${E(r[0])}</div><div><div class="why">${E(r[2])}</div><div class="ex ja">${R(r[1])}</div></div>`).join('')+'</div>';
   } else if(c.ex.parts){
