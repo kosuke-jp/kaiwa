@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初級 動詞5活用フラッシュカード · 야마다 선생님</title><meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kosuke-jp.github.io/kaiwa/tekei/preview/"><meta property="og:image" content="https://kosuke-jp.github.io/kaiwa/tekei/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:title" content="初級 動詞5活用フラッシュカード（제4〜17과）"><meta property="og:description" content="ます형을 보고 て형·ない형·た형·사전형으로 바꿔 말해 보세요">
+<style>
+:root{--navy:#1f3a5f;--red:#d9534f;--green:#2f8a4f;--sub:#5b6470;--tint:#eef2f7}
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans JP","Malgun Gothic",sans-serif;background:#fbfaf7;color:#1b1f24}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--navy);color:#fff}
+header b{font-size:18px}header button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid #fff;background:none;color:#fff;cursor:pointer;margin-left:4px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.opt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.opt .lb{font-size:13px;color:var(--sub);width:34px}
+.opt button{font:inherit;font-size:15px;padding:5px 11px;border-radius:16px;border:1.5px solid #c9d2dd;background:#fff;color:var(--navy);cursor:pointer}
+.opt button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.card{background:#fff;border:1px solid #e4e1da;border-radius:18px;min-height:340px;padding:22px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.meta{font-size:14px;color:var(--sub)}.g{display:inline-block;padding:2px 10px;border-radius:12px;background:var(--tint);color:var(--navy);font-weight:700;margin-right:6px}
+.masu{font-size:44px;font-weight:800}.kanji{font-size:18px;color:var(--sub)}.ko{font-size:20px}
+.ask{display:inline-block;margin:4px auto 0;padding:4px 16px;border-radius:14px;background:#fdecea;color:var(--red);font-weight:800;font-size:18px}
+.te{font-size:44px;font-weight:800}.te span{color:var(--red)}
+.ex{font-size:20px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.exko{font-size:16px;color:var(--sub)}.rl{display:inline-block;margin:0 auto;border:2px solid var(--red);border-radius:10px;padding:4px 14px;font-weight:700;color:var(--red)}
+.hint{font-size:14px;color:var(--sub)}
+nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+nav button{font:inherit;font-size:17px;padding:10px 18px;border-radius:12px;border:2px solid var(--navy);background:#fff;cursor:pointer}
+h3{font-size:16px;color:var(--navy);margin:14px 0 6px}h3:first-child{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:17px;background:#fff}td{padding:10px;border-bottom:1px solid #e4e1da}
+td:first-child{font-weight:700;color:var(--red);white-space:nowrap}tr.g2 td:first-child{color:var(--green)}tr.g3 td:first-child{color:var(--navy)}
+#rule{display:none}#rule.on{display:block}
+@media(max-width:600px){body{min-height:100dvh}main{padding:10px 12px 80px}.card{min-height:calc(100dvh - 230px)}.masu,.te{font-size:38px}
+ .opt button{font-size:14px;padding:4px 9px}
+ nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:#fff;border-top:1px solid #e4e1da;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:3}}
+@media(max-width:600px){table{font-size:14px}td{padding:7px 6px}}
+</style></head><body>
+<header><b>動詞5活用 カード</b><div><button id="mix">섞기</button><button id="rb">만드는 법</button></div></header>
+<main>
+<div id="opts">
+<div class="opt" id="fo"><span class="lb">형</span></div>
+<div class="opt" id="no"><span class="lb">개수</span></div>
+</div>
+<div id="rule"></div>
+<div id="cardbox"><div class="card" id="card"></div>
+<nav><button id="pv">← 이전</button><span class="hint" id="pos"></span><button id="nx">다음 →</button></nav></div>
+</main>
+<script src="verbs.js"></script>
+<script>
+const FORMS={te:{name:"て形",ko:"て형"},nai:{name:"ない形",ko:"ない형"},ta:{name:"た形",ko:"た형"},jisho:{name:"辞書形",ko:"사전형"}};
+const COUNTS=[20,30,40,0];
+const A={"い":"わ","き":"か","ぎ":"が","し":"さ","ち":"た","に":"な","び":"ば","み":"ま","り":"ら"};
+const U={"い":"う","き":"く","ぎ":"ぐ","し":"す","ち":"つ","に":"ぬ","び":"ぶ","み":"む","り":"る"};
+const TE={"い":"って","ち":"って","り":"って","み":"んで","び":"んで","に":"んで","き":"いて","ぎ":"いで","し":"して"};
+const TEL={"い":"い・ち・り → って","ち":"い・ち・り → って","り":"い・ち・り → って","み":"み・び・に → んで","び":"み・び・に → んで","に":"み・び・に → んで","き":"き → いて","ぎ":"ぎ → いで","し":"し → して"};
+// ます形とグループから形を作る → [答え, 決まり]
+function conj(masu,g,f){
+ const b=masu.slice(0,-2), w=b.split(" ").pop(), pre=b.slice(0,b.length-w.length);
+ const r=(x,l)=>[pre+x,l];
+ if(g==="III"){
+  if(w==="き"){const o={te:"きて",nai:"こない",ta:"きた",jisho:"くる"}[f];return r(o,"III：きます → "+o)}
+  const s=w.slice(0,-1),o={te:"して",nai:"しない",ta:"した",jisho:"する"}[f];return r(s+o,"III：します → "+o)}
+ if(g==="II"){const o={te:"て",nai:"ない",ta:"た",jisho:"る"}[f];return r(w+o,"II：ます → "+o)}
+ const s=w.slice(0,-1),k=w.slice(-1);
+ if(f==="te"||f==="ta"){
+  let e=w==="いき"?"って":TE[k],l=w==="いき"?"例外：いきます → いって":TEL[k];
+  if(f==="ta"){e=e.replace("て","た").replace("で","だ");l=l.replace(/て/g,"た").replace(/で/g,"だ")}
+  return r(s+e,l)}
+ if(f==="nai"){if(w==="あり")return r("ない","例外：あります → ない");return r(s+A[k]+"ない",k==="い"?"い → わ ＋ ない":"い단 → あ단 ＋ ない")}
+ return r(s+U[k],"い단 → う단")}
+const RULES={
+ te:[["I い・ち・り","→ って","かいます → かって"],["I み・び・に","→ んで","のみます → のんで"],["I き／ぎ","→ いて／いで","かきます → かいて"],["I し","→ して","はなします → はなして"],["I 例外","いきます → いって",""],["II","ます → て","たべて／かりて"],["III","きます → きて","します → して"]],
+ nai:[["I","い단 → あ단 ＋ ない","かきます → かかない"],["I い","い → わ ＋ ない","かいます → かわない"],["I 例外","あります → ない",""],["II","ます → ない","たべない／かりない"],["III","きます → こない","します → しない"]],
+ ta:[["I い・ち・り","→ った","かいます → かった"],["I み・び・に","→ んだ","のみます → のんだ"],["I き／ぎ","→ いた／いだ","かきます → かいた"],["I し","→ した","はなします → はなした"],["I 例外","いきます → いった",""],["II","ます → た","たべた／かりた"],["III","きます → きた","します → した"]],
+ jisho:[["I","い단 → う단","かきます → かく"],["II","ます → る","たべる／かりる"],["III","きます → くる","します → する"]]};
+let sel={forms:["te"],n:0};
+try{const x=JSON.parse(localStorage.getItem("tekei_sel")||"null");if(x&&x.forms&&x.forms.length)sel=x}catch(e){}
+let deck=[],at=0,back=false;
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+ deck=[];const fs=Object.keys(FORMS).filter(f=>sel.forms.includes(f));
+ VERBS.forEach((v,i)=>fs.forEach(f=>deck.push([i,f])));
+ if(sel.n&&sel.n<deck.length)deck=shuffle(deck).slice(0,sel.n);
+ else if(fs.length>1)shuffle(deck);
+ at=0;back=false;draw();rules();
+ try{localStorage.setItem("tekei_sel",JSON.stringify(sel))}catch(e){}}
+function opts(){
+ const fo=document.getElementById('fo'),no=document.getElementById('no');
+ fo.querySelectorAll('button').forEach(b=>b.remove());no.querySelectorAll('button').forEach(b=>b.remove());
+ Object.keys(FORMS).forEach(f=>{const b=document.createElement('button');b.textContent=FORMS[f].name;b.className=sel.forms.includes(f)?'on':'';
+  b.onclick=()=>{const on=sel.forms.includes(f);if(on&&sel.forms.length===1)return;sel.forms=on?sel.forms.filter(x=>x!==f):sel.forms.concat(f);opts();build()};fo.appendChild(b)});
+ COUNTS.forEach(n=>{const b=document.createElement('button');b.textContent=n?n+'개':'전체';b.className=sel.n===n?'on':'';
+  b.onclick=()=>{sel.n=n;opts();build()};no.appendChild(b)})}
+function rules(){document.getElementById('rule').innerHTML=Object.keys(FORMS).filter(f=>sel.forms.includes(f)).map(f=>
+ `<h3>${FORMS[f].name}</h3><table>`+RULES[f].map(r=>`<tr class="${r[0][0]==='I'&&r[0][1]!=='I'?'':r[0]==='II'?'g2':'g3'}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')+`</table>`).join('')+'<p class="hint">다시 누르면 카드로 돌아가요.</p>'}
+function draw(){const [i,f]=deck[at],[masu,kanji,g,ka,ko,ex,exko]=VERBS[i],[ans,rl]=conj(masu,g,f);
+ const base=masu.slice(0,-2);let p=0;while(p<base.length&&base[p]===ans[p])p++;
+ document.getElementById('pos').textContent=(at+1)+' / '+deck.length;
+ document.getElementById('card').innerHTML=!back?
+  `<div class="meta"><span class="g">${g}</span>제${ka}과</div><div class="masu">${esc(masu)}</div><div class="kanji">${esc(kanji)}</div><div class="ko">${esc(ko)}</div><div><span class="ask">${FORMS[f].ko}으로</span></div><div class="hint">말해 보세요 → 카드를 누르면 답</div>`:
+  `<div class="meta"><span class="g">${g}</span>${esc(masu)} → ${FORMS[f].name}</div><div class="te">${esc(ans.slice(0,p))}<span>${esc(ans.slice(p))}</span></div>`+(f==="te"&&ex?`<div class="ex">${esc(ex)}</div><div class="exko">${esc(exko)}</div>`:'')+`<div class="rl">${esc(rl)}</div>`}
+function go(d){at=(at+d+deck.length)%deck.length;back=false;draw()}
+document.getElementById('card').onclick=()=>{back=!back;draw()};
+document.getElementById('nx').onclick=()=>back?go(1):(back=true,draw());
+document.getElementById('pv').onclick=()=>go(-1);
+document.getElementById('mix').onclick=()=>{shuffle(deck);at=0;back=false;draw()};
+document.getElementById('rb').onclick=()=>{const r=document.getElementById('rule');r.classList.toggle('on');const on=r.classList.contains('on');document.getElementById('cardbox').style.display=on?'none':'';document.getElementById('opts').style.display=on?'none':''};
+document.getElementById('rule').onclick=()=>document.getElementById('rb').click();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('nx').click()}if(e.key==='ArrowLeft')go(-1)});
+opts();build();
+</script><script src="../../fit.js"></script>
+</body></html>
