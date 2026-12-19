@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kosuke-jp.github.io/kaiwa/card/fukushi/"><meta property="og:image" content="https://kosuke-jp.github.io/kaiwa/card/fukushi/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:title" content="ふくし カード（부사）"><meta property="og:description" content="얼마나? 얼마나 자주? — たくさん・いっぱい・よく・ときどき…">
+<title>ふくし カード</title>
+<meta name="claude:search" content="A one-screen phone reference card of fifteen basic Japanese adverbs for beginners, grouped by job: amount (たくさん, いっぱい, ちょっと), how often (いつも, よく, ときどき), degree (とても, あまり, ぜんぜん), time (もう, まだ, すぐ) and feeling (たぶん, ほんとうに, ぜひ). Each card shows the Korean meaning; tap one to see a short example sentence with its Korean translation. Sage green and cream with rounded fonts, like a flashcard cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Zen+Maru+Gothic:wght@500;700&family=Gaegu&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#1d221e);--ink:light-dark(#2f3a32,#eef0e8);--sage:light-dark(#6f9a78,#5d8766);--card:light-dark(#ffffff,#2a312c);--line:light-dark(#dfe7da,#3a443d);--o:#c9a227;--a:#6f9a78;--c:#5a8fc4;--b:#e08a5a;--e:#d06b9a;--d:#9b7cc0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:light-dark(#e6e1d3,#141815)}
+body{margin:0 auto;max-width:430px;max-height:932px;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Maru Gothic","Jua",sans-serif;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.ko{font-family:"Jua","Zen Maru Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sage);color:#fff;padding:9px 14px 7px}
+header h1{margin:0;font-size:22px;line-height:1.1;font-weight:700}
+header p{margin:1px 0 0;font:16px/1.3 "Gaegu",cursive}
+</style>
+<header>
+<h1>ふくし カード <span class="ko" style="font-size:16px;font-weight:400">부사</span></h1>
+<p>"얼마나? 얼마나 자주?" 할 때 여기를 보세요!</p>
+</header>
+
+<style>
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;padding:8px 10px}
+.k{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:4px 6px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;border-top:6px solid var(--c1);min-height:44px}
+.k[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 30%,transparent)}
+.k:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.k b{font-size:clamp(17px,5.2vw,24px);line-height:1.15;white-space:nowrap}
+.k .ko{font-size:14px;line-height:1.2}
+.k small{font-size:13px;line-height:1.2;color:var(--c1);font-weight:700}
+</style>
+<main id="grid"></main>
+
+<style>
+#ex{margin:0 10px 10px;background:var(--card);border-radius:14px;padding:9px 12px;border:2px dashed var(--line);height:138px;overflow:hidden}
+#ex .ja{font-size:18px;line-height:1.9;font-weight:700}
+#ex rt{font-size:10px;font-weight:500}
+#ex .ja em{font-style:normal;color:var(--c1);text-decoration:underline;text-underline-offset:4px}
+#ex .ko{font-size:15px;opacity:.8;margin-top:2px}
+</style>
+<section id="ex" aria-live="polite"><div class="ko">카드를 누르면 예문이 나와요 👆</div></section>
+
+<script>
+{
+const D=[
+ {w:'たくさん',k:'많이',t:'양',c:'--o',ja:'えの なかに ひとが <em>たくさん</em> います。',ko:'그림 속에 사람이 많이 있어요.'},
+ {w:'いっぱい',k:'많이 · 가득',t:'양',c:'--o',ja:'たべました。おなかが <em>いっぱい</em>です。',ko:'먹었어요. 배가 불러요.'},
+ {w:'ちょっと',k:'좀 · 조금',t:'양',c:'--o',ja:'にほんごは <em>ちょっと</em> むずかしいです。',ko:'일본어는 좀 어려워요.'},
+ {w:'いつも',k:'항상',t:'빈도',c:'--a',ja:'その じかん、わたしは <em>いつも</em> ねて います。',ko:'그 시간에 저는 항상 자고 있어요.'},
+ {w:'よく',k:'자주',t:'빈도',c:'--a',ja:'サッカーの しあいを <em>よく</em> <ruby>見<rt>み</rt></ruby>ます。',ko:'축구 경기를 자주 봐요.'},
+ {w:'ときどき',k:'가끔',t:'빈도',c:'--a',ja:'<em>ときどき</em> ホテルに とまります。',ko:'가끔 호텔에 묵어요.'},
+ {w:'とても',k:'아주',t:'정도',c:'--c',ja:'おおさかじょうは <em>とても</em> <ruby>大<rt>おお</rt></ruby>きいです。',ko:'오사카성은 아주 커요.'},
+ {w:'あまり',k:'별로 (+ 안)',t:'정도',c:'--c',ja:'ダイエットちゅうですから、<em>あまり</em> たべません。',ko:'다이어트 중이라서 별로 안 먹어요.'},
+ {w:'ぜんぜん',k:'전혀 (+ 안)',t:'정도',c:'--c',ja:'うでどけいは <em>ぜんぜん</em> かいません。<ruby>見<rt>み</rt></ruby>る だけです。',ko:'손목시계는 전혀 안 사요. 보기만 해요.'},
+ {w:'もう',k:'벌써 · 이미',t:'시간',c:'--b',ja:'おおさかじょうへ <em>もう</em> 3かい <ruby>行<rt>い</rt></ruby>きました。',ko:'오사카성에 벌써 세 번 갔어요.'},
+ {w:'まだ',k:'아직',t:'시간',c:'--b',ja:'ほしのやには <em>まだ</em> とまった ことが ありません。',ko:'호시노야에는 아직 묵어 본 적이 없어요.'},
+ {w:'すぐ',k:'바로 · 곧',t:'시간',c:'--b',ja:'ホテルに ついて、<em>すぐ</em> ねました。',ko:'호텔에 도착해서 바로 잤어요.'},
+ {w:'たぶん',k:'아마',t:'기분',c:'--d',ja:'らいねん、<em>たぶん</em> とうきょうへ よく <ruby>行<rt>い</rt></ruby>きます。',ko:'내년에 아마 도쿄에 자주 갈 거예요.'},
+ {w:'ほんとうに',k:'정말',t:'기분',c:'--d',ja:'ホテルで ねる ことが <em>ほんとうに</em> すきです。',ko:'호텔에서 자는 걸 정말 좋아해요.'},
+ {w:'ぜひ',k:'꼭',t:'기분',c:'--d',ja:'<em>ぜひ</em> ほしのやに とまりたいです。',ko:'꼭 호시노야에 묵고 싶어요.'}
+];
+const g=document.getElementById('grid'),ex=document.getElementById('ex');
+g.innerHTML=D.map((d,i)=>`<button class="k" id="k${i}" aria-pressed="false" style="--c1:var(${d.c})"><small class="ko">${d.t}</small><b>${d.w}</b><span class="ko">${d.k}</span></button>`).join('');
+g.addEventListener('click',e=>{
+ const b=e.target.closest('.k');if(!b)return;
+ const d=D[+b.id.slice(1)];
+ g.querySelectorAll('.k').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ex.style.setProperty('--c1',`var(${d.c})`);
+ ex.innerHTML=`<div class="ja">${d.ja}</div><div class="ko">${d.ko}</div>`;
+});
+}
+</script>
+</body>
+</html>

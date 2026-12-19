@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:type" content="website"><meta property="og:url" content="https://kosuke-jp.github.io/kaiwa/card/setsuzoku/"><meta property="og:image" content="https://kosuke-jp.github.io/kaiwa/card/setsuzoku/card.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:title" content="せつぞくし カード（접속사）"><meta property="og:description" content="말하다가 막히면 보는 접속사 카드 — まず・そして・でも・だから…">
+<title>せつぞくし カード</title>
+<meta name="claude:search" content="A one-screen phone reference card of fifteen basic Japanese conjunctions and connecting expressions for beginners, grouped by job: order (まず, つぎに, さいごに), adding (そして, それから, それに), reason and result (だから, それで, 〜から), contrast and examples (でも, 〜が, たとえば), and changing the topic (じゃ, ところで, じつは). Each card shows the Korean meaning; tap one to see a short example sentence with its Korean translation. Sage green and cream with rounded fonts, like a flashcard cheat sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Zen+Maru+Gothic:wght@500;700&family=Gaegu&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f3e8,#1d221e);--ink:light-dark(#2f3a32,#eef0e8);--sage:light-dark(#6f9a78,#5d8766);--card:light-dark(#ffffff,#2a312c);--line:light-dark(#dfe7da,#3a443d);--o:#c9a227;--a:#6f9a78;--c:#5a8fc4;--b:#e08a5a;--e:#d06b9a;--d:#9b7cc0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{background:light-dark(#e6e1d3,#141815)}
+body{margin:0 auto;max-width:430px;max-height:932px;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Maru Gothic","Jua",sans-serif;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.ko{font-family:"Jua","Zen Maru Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sage);color:#fff;padding:9px 14px 7px}
+header h1{margin:0;font-size:22px;line-height:1.1;font-weight:700}
+header p{margin:1px 0 0;font:16px/1.3 "Gaegu",cursive}
+</style>
+<header>
+<h1>せつぞくし カード <span class="ko" style="font-size:16px;font-weight:400">접속사</span></h1>
+<p>말하다가 막히면, 여기를 보세요!</p>
+</header>
+
+<style>
+main{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:6px;padding:8px 10px}
+.k{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:4px 6px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:center;border-top:6px solid var(--c1);min-height:44px}
+.k[aria-pressed=true]{border-color:var(--c1);box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 30%,transparent)}
+.k:focus-visible{outline:3px solid var(--c1);outline-offset:2px}
+.k b{font-size:clamp(17px,5.2vw,24px);line-height:1.15;white-space:nowrap}
+.k .ko{font-size:14px;line-height:1.2}
+.k small{font-size:13px;line-height:1.2;color:var(--c1);font-weight:700}
+</style>
+<main id="grid"></main>
+
+<style>
+#ex{margin:0 10px 10px;background:var(--card);border-radius:14px;padding:9px 12px;border:2px dashed var(--line);height:138px;overflow:hidden}
+#ex .ja{font-size:18px;line-height:1.9;font-weight:700}
+#ex rt{font-size:10px;font-weight:500}
+#ex .ja em{font-style:normal;color:var(--c1);text-decoration:underline;text-underline-offset:4px}
+#ex .ko{font-size:15px;opacity:.8;margin-top:2px}
+</style>
+<section id="ex" aria-live="polite"><div class="ko">카드를 누르면 예문이 나와요 👆</div></section>
+
+<script>
+{
+const D=[
+ {w:'まず',k:'먼저',t:'순서',c:'--o',ja:'<em>まず</em>、おおさかじょうへ <ruby>行<rt>い</rt></ruby>きました。',ko:'먼저 오사카성에 갔어요.'},
+ {w:'つぎに',k:'다음으로',t:'순서',c:'--o',ja:'<em>つぎに</em>、なかで えを <ruby>見<rt>み</rt></ruby>ました。',ko:'다음으로 안에서 그림을 봤어요.'},
+ {w:'さいごに',k:'마지막으로',t:'순서',c:'--o',ja:'<em>さいごに</em>、ホテルで ゆっくり ねました。',ko:'마지막으로 호텔에서 푹 잤어요.'},
+ {w:'そして',k:'그리고',t:'이어서',c:'--a',ja:'おおさかじょうへ <ruby>行<rt>い</rt></ruby>きました。<em>そして</em>、えを <ruby>見<rt>み</rt></ruby>ました。',ko:'오사카성에 갔어요. 그리고 그림을 봤어요.'},
+ {w:'それから',k:'그 다음에',t:'이어서',c:'--a',ja:'ホテルに とまりました。<em>それから</em>、きょうとへ <ruby>行<rt>い</rt></ruby>きました。',ko:'호텔에 묵었어요. 그 다음에 교토에 갔어요.'},
+ {w:'それに',k:'게다가',t:'이어서',c:'--a',ja:'この ホテルは きれいです。<em>それに</em>、しずかです。',ko:'이 호텔은 깨끗해요. 게다가 조용해요.'},
+ {w:'だから',k:'그러니까',t:'이유 → 결과',c:'--c',ja:'とけいは 1おくです。<em>だから</em>、<ruby>見<rt>み</rt></ruby>る だけです。',ko:'시계는 1억이에요. 그러니까 보기만 해요.'},
+ {w:'それで',k:'그래서',t:'이유 → 결과',c:'--c',ja:'むすこは サッカーが すきです。<em>それで</em>、ロンドンへ <ruby>行<rt>い</rt></ruby>きました。',ko:'아들이 축구를 좋아해요. 그래서 런던에 갔어요.'},
+ {w:'〜から',k:'〜니까',t:'이유 → 결과',c:'--c',ja:'れきしが すきです<em>から</em>、にほんの おしろに きょうみが あります。',ko:'역사를 좋아하니까 일본 성에 관심이 있어요.'},
+ {w:'でも',k:'하지만',t:'반대',c:'--b',ja:'ほしのやに とまりたいです。<em>でも</em>、たかいです。',ko:'호시노야에 묵고 싶어요. 하지만 비싸요.'},
+ {w:'〜が',k:'〜지만',t:'반대',c:'--b',ja:'もっと たべたいです<em>が</em>、いま ダイエットちゅうです。',ko:'더 먹고 싶지만, 지금 다이어트 중이에요.'},
+ {w:'たとえば',k:'예를 들면',t:'예',c:'--e',ja:'れきしの ある ばしょが すきです。<em>たとえば</em>、おおさかじょうです。',ko:'역사가 있는 곳을 좋아해요. 예를 들면 오사카성이에요.'},
+ {w:'じゃ',k:'그럼',t:'이야기 바꾸기',c:'--d',ja:'<em>じゃ</em>、つぎは サッカーの はなしを します。',ko:'그럼, 다음은 축구 이야기를 할게요.'},
+ {w:'ところで',k:'그런데',t:'이야기 바꾸기',c:'--d',ja:'<em>ところで</em>、せんせいは サッカーが すきですか。',ko:'그런데 선생님은 축구를 좋아해요?'},
+ {w:'じつは',k:'사실은',t:'이야기 바꾸기',c:'--d',ja:'<em>じつは</em>、らいねん ふたりめの こどもが うまれます。',ko:'사실은 내년에 둘째 아이가 태어나요.'}
+];
+const g=document.getElementById('grid'),ex=document.getElementById('ex');
+g.innerHTML=D.map((d,i)=>`<button class="k" id="k${i}" aria-pressed="false" style="--c1:var(${d.c})"><small class="ko">${d.t}</small><b>${d.w}</b><span class="ko">${d.k}</span></button>`).join('');
+g.addEventListener('click',e=>{
+ const b=e.target.closest('.k');if(!b)return;
+ const d=D[+b.id.slice(1)];
+ g.querySelectorAll('.k').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ ex.style.setProperty('--c1',`var(${d.c})`);
+ ex.innerHTML=`<div class="ja">${d.ja}</div><div class="ko">${d.ko}</div>`;
+});
+}
+</script>
+</body>
+</html>
